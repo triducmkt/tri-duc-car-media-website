@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { CalendarDays, MessageCircle, Phone } from "lucide-react";
-import { Link } from "@/i18n/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 import styles from "./ActionBar.module.css";
 
 type Props = {
@@ -19,6 +19,9 @@ export function ActionBar({
   zaloUrl = "https://zalo.me/0769918685",
 }: Props) {
   const t = useTranslations("actionBar");
+  const pathname = usePathname();
+  // Checkout keeps the customer in one flow (QC 14/12): no Call/Zalo/Book bar there.
+  if (pathname.startsWith("/payment")) return null;
 
   return (
     <nav className={styles.bar} aria-label={t("ariaLabel")}>

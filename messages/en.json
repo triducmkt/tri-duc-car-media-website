@@ -29,7 +29,8 @@
     "taxCode": "Tax code",
     "vatLine": "VAT e-invoices issued",
     "brandStory": "Our name & logo",
-    "priceList": "Price list"
+    "priceList": "Price list",
+    "payment": "Payment"
   },
   "home": {
     "servicesEyebrow": "Solutions",
@@ -1640,5 +1641,107 @@
     "basis": "Price basis (*)",
     "others": "Other services",
     "note": "Prices exclude VAT and ad spend paid to the platforms. Scope is confirmed after the free 15-minute diagnosis; electronic VAT invoice provided."
+  },
+  "payment": {
+    "title": "Payment",
+    "eyebrow": "Secure payment",
+    "heading": "Pay for Trí Đức Media services",
+    "sub": "Pick what you are paying for and the channel you use. You pay on your bank's or the gateway's own page; this website never stores card details.",
+    "step1": "1. What you are paying for",
+    "tabPackage": "A service package",
+    "tabQuote": "As quoted",
+    "groupServices": "Single services",
+    "groupCombos": "Freedom Ladder combos",
+    "amountLabel": "Amount (VND)",
+    "amountPh": "e.g. 28,000,000",
+    "amountHint": "Enter the exact amount on your quote or contract.",
+    "amountMin": "Minimum {min}.",
+    "quotePh": "Quote / contract number (optional)",
+    "step2": "2. Payer details",
+    "namePh": "Full name",
+    "phonePh": "Phone / Zalo",
+    "emailPh": "Email for the receipt (optional)",
+    "invoice": "I need a VAT invoice",
+    "companyPh": "Company name",
+    "taxPh": "Tax code",
+    "step3": "3. Payment channel",
+    "methods": {
+      "vietqr": {
+        "label": "VietQR bank transfer",
+        "detail": "Scan with any Vietnamese banking app",
+        "fee": "Free"
+      },
+      "momo": {
+        "label": "MoMo wallet",
+        "detail": "Confirm in the MoMo app",
+        "fee": "Up to 50M VND each"
+      },
+      "vnpay": {
+        "label": "ATM card / banking app",
+        "detail": "Via VNPay, 40+ banks",
+        "fee": "Domestic cards"
+      },
+      "card": {
+        "label": "International card",
+        "detail": "Visa, Mastercard, JCB via VNPay",
+        "fee": "International cards"
+      }
+    },
+    "autoConfirm": "Auto-confirmed",
+    "momoLimit": "MoMo accepts up to 50M VND per payment. Please choose a bank transfer or a card.",
+    "noMethods": "Online payment is being activated. Please pay by bank transfer as stated in your contract, or message us on Zalo for the details.",
+    "summary": "Summary",
+    "summaryItem": "Item",
+    "summaryMethod": "Channel",
+    "summaryTotal": "Total",
+    "vatNote": "Service prices exclude VAT. Need a VAT invoice? Choose “A quote” and enter the amount including VAT.",
+    "trust": [
+      "No card details stored",
+      "Encrypted by your bank / gateway",
+      "Trí Đức is notified instantly"
+    ],
+    "pay": "Pay {amount}",
+    "payEmpty": "Choose what to pay",
+    "paying": "Opening the payment page…",
+    "agree": "By paying you agree to the scope in the quote / contract we discussed.",
+    "errTitle": "Could not open the payment page",
+    "errBody": "Please try again in a few minutes or pick another channel. Need help? Zalo 076.991.8685.",
+    "qrTitle": "Scan to transfer",
+    "qrSub": "Open your banking app → Scan QR. Amount and note are filled in.",
+    "qrBank": "Bank",
+    "qrAccount": "Account number",
+    "qrName": "Account holder",
+    "qrAmount": "Amount",
+    "qrContent": "Transfer note",
+    "qrContentHint": "Keep the note as is so we can match your payment quickly.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "qrDone": "I have transferred",
+    "qrBack": "Use another channel",
+    "qrThanksTitle": "Thank you!",
+    "qrThanksBody": "We have been notified and will confirm on Zalo during working hours.",
+    "zalo": "Need help? Message us on Zalo",
+    "result": {
+      "title": "Payment result",
+      "okTitle": "Payment successful",
+      "okBody": "Thank you. Trí Đức Media has received your payment and will confirm during working hours.",
+      "failTitle": "Payment not completed",
+      "failBody": "The payment was cancelled or not completed; you have not been charged. Try again or choose another channel.",
+      "pendingTitle": "Waiting for confirmation",
+      "pendingBody": "The bank has not reported the result yet. If you have paid, there is nothing else to do; we will confirm on Zalo.",
+      "unknownTitle": "We could not verify this payment",
+      "unknownBody": "The result link is invalid or expired. If you have paid, message us on Zalo with your order number.",
+      "order": "Order",
+      "amount": "Amount",
+      "channel": "Channel",
+      "retry": "Try again",
+      "home": "Back to home",
+      "zaloOrder": "Send order no. on Zalo",
+      "next": "Next: Trí Đức will call or message you on Zalo to confirm and schedule the kick-off."
+    },
+    "changePackage": "Change",
+    "emailInvoicePh": "Email for the VAT invoice",
+    "addressPh": "Company address (on the invoice)",
+    "momoOver": "Not for orders > 50M"
   }
 }

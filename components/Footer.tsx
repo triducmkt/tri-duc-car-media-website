@@ -120,6 +120,11 @@ export function Footer({ tone = "light" }: { tone?: "dark" | "light" } = {}) {
                 {t("priceList")}
               </Link>
             </li>
+            <li>
+              <Link href="/payment" className={`text-sm transition-colors ${c.link}`}>
+                {t("payment")}
+              </Link>
+            </li>
           </ul>
         </div>
 

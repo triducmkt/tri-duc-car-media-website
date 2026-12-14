@@ -47,6 +47,15 @@ export const routing = defineRouting({
       vi: "/lien-he",
       en: "/contact",
     },
+    // Online payment (components/payment/PaymentStudio.tsx, lib/payment).
+    "/payment": {
+      vi: "/thanh-toan",
+      en: "/payment",
+    },
+    "/payment/result": {
+      vi: "/thanh-toan/ket-qua",
+      en: "/payment/result",
+    },
     // Ads landing page (components/check/ShopCheck.tsx).
     "/check": {
       vi: "/kiem-tra-co-so",

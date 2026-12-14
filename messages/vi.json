@@ -29,7 +29,8 @@
     "taxCode": "MST",
     "vatLine": "Xuất hóa đơn VAT điện tử",
     "brandStory": "Ý nghĩa tên & logo",
-    "priceList": "Bảng giá dịch vụ"
+    "priceList": "Bảng giá dịch vụ",
+    "payment": "Thanh toán"
   },
   "home": {
     "servicesEyebrow": "Giải pháp",
@@ -1640,5 +1641,107 @@
     "basis": "Căn cứ giá (*)",
     "others": "Dịch vụ khác",
     "note": "Giá chưa gồm VAT và ngân sách quảng cáo trả cho nền tảng. Phạm vi công việc chốt sau buổi chẩn đoán 15 phút miễn phí; có hóa đơn VAT điện tử."
+  },
+  "payment": {
+    "title": "Thanh toán dịch vụ",
+    "eyebrow": "Thanh toán an toàn",
+    "heading": "Thanh toán dịch vụ Trí Đức Media",
+    "sub": "Chọn khoản cần thanh toán và kênh bạn quen dùng. Bạn trả tiền trên trang của ngân hàng hoặc cổng thanh toán; website không lưu thông tin thẻ.",
+    "step1": "1. Khoản thanh toán",
+    "tabPackage": "Theo gói dịch vụ",
+    "tabQuote": "Theo báo giá",
+    "groupServices": "Dịch vụ lẻ",
+    "groupCombos": "Combo Thang Tự Do",
+    "amountLabel": "Số tiền (VNĐ)",
+    "amountPh": "Ví dụ: 28.000.000",
+    "amountHint": "Nhập đúng số tiền trên báo giá hoặc hợp đồng.",
+    "amountMin": "Tối thiểu {min}.",
+    "quotePh": "Mã báo giá / hợp đồng (nếu có)",
+    "step2": "2. Thông tin người thanh toán",
+    "namePh": "Họ và tên",
+    "phonePh": "Số điện thoại / Zalo",
+    "emailPh": "Email nhận biên nhận (không bắt buộc)",
+    "invoice": "Cần hoá đơn VAT",
+    "companyPh": "Tên công ty",
+    "taxPh": "Mã số thuế",
+    "step3": "3. Kênh thanh toán",
+    "methods": {
+      "vietqr": {
+        "label": "Chuyển khoản VietQR",
+        "detail": "Quét mã bằng app ngân hàng bất kỳ",
+        "fee": "Miễn phí"
+      },
+      "momo": {
+        "label": "Ví MoMo",
+        "detail": "Mở app MoMo để xác nhận",
+        "fee": "Tối đa 50 triệu/lần"
+      },
+      "vnpay": {
+        "label": "Thẻ ATM / app ngân hàng",
+        "detail": "Qua cổng VNPay, hơn 40 ngân hàng",
+        "fee": "Thẻ nội địa"
+      },
+      "card": {
+        "label": "Thẻ quốc tế",
+        "detail": "Visa, Mastercard, JCB qua VNPay",
+        "fee": "Thẻ quốc tế"
+      }
+    },
+    "autoConfirm": "Tự xác nhận",
+    "momoLimit": "MoMo chỉ nhận tối đa 50 triệu mỗi lần. Hãy chọn chuyển khoản hoặc thẻ.",
+    "noMethods": "Kênh thanh toán online đang được kích hoạt. Bạn vui lòng chuyển khoản theo hướng dẫn trong hợp đồng hoặc nhắn Zalo để được gửi thông tin.",
+    "summary": "Tóm tắt",
+    "summaryItem": "Khoản",
+    "summaryMethod": "Kênh",
+    "summaryTotal": "Tổng thanh toán",
+    "vatNote": "Giá dịch vụ chưa gồm VAT. Cần hoá đơn VAT, bạn chọn “Theo báo giá” và nhập số tiền đã gồm VAT.",
+    "trust": [
+      "Không lưu thông tin thẻ",
+      "Mã hoá bởi ngân hàng / cổng",
+      "Email biên nhận cho Trí Đức ngay"
+    ],
+    "pay": "Thanh toán {amount}",
+    "payEmpty": "Chọn khoản thanh toán",
+    "paying": "Đang mở cổng thanh toán…",
+    "agree": "Khi bấm thanh toán, bạn đồng ý với phạm vi dịch vụ trong báo giá / hợp đồng đã trao đổi.",
+    "errTitle": "Chưa mở được cổng thanh toán",
+    "errBody": "Bạn thử lại sau ít phút hoặc chọn kênh khác. Cần hỗ trợ, nhắn Zalo 076.991.8685.",
+    "qrTitle": "Quét mã để chuyển khoản",
+    "qrSub": "Mở app ngân hàng → Quét QR. Số tiền và nội dung đã điền sẵn.",
+    "qrBank": "Ngân hàng",
+    "qrAccount": "Số tài khoản",
+    "qrName": "Chủ tài khoản",
+    "qrAmount": "Số tiền",
+    "qrContent": "Nội dung",
+    "qrContentHint": "Giữ nguyên nội dung để Trí Đức đối chiếu nhanh.",
+    "copy": "Sao chép",
+    "copied": "Đã chép",
+    "qrDone": "Tôi đã chuyển khoản",
+    "qrBack": "Đổi kênh khác",
+    "qrThanksTitle": "Cảm ơn bạn!",
+    "qrThanksBody": "Trí Đức đã nhận báo và sẽ xác nhận qua Zalo trong giờ làm việc.",
+    "zalo": "Cần hỗ trợ? Nhắn Zalo",
+    "result": {
+      "title": "Kết quả thanh toán",
+      "okTitle": "Thanh toán thành công",
+      "okBody": "Cảm ơn bạn. Trí Đức Media đã nhận được thanh toán và sẽ liên hệ xác nhận trong giờ làm việc.",
+      "failTitle": "Thanh toán chưa thành công",
+      "failBody": "Giao dịch bị huỷ hoặc chưa hoàn tất, tài khoản của bạn chưa bị trừ tiền. Bạn có thể thử lại hoặc chọn kênh khác.",
+      "pendingTitle": "Đang chờ xác nhận",
+      "pendingBody": "Ngân hàng chưa báo kết quả. Nếu đã trả tiền, bạn không cần làm gì thêm; Trí Đức sẽ xác nhận qua Zalo.",
+      "unknownTitle": "Chưa xác minh được giao dịch",
+      "unknownBody": "Liên kết kết quả không hợp lệ hoặc đã hết hạn. Nếu đã trả tiền, bạn nhắn Zalo kèm mã đơn để Trí Đức kiểm tra.",
+      "order": "Mã đơn",
+      "amount": "Số tiền",
+      "channel": "Kênh",
+      "retry": "Thử lại",
+      "home": "Về trang chủ",
+      "zaloOrder": "Gửi mã đơn qua Zalo",
+      "next": "Bước tiếp theo: Trí Đức gọi hoặc nhắn Zalo để xác nhận và hẹn lịch bắt đầu."
+    },
+    "changePackage": "Đổi gói",
+    "emailInvoicePh": "Email nhận hoá đơn VAT",
+    "addressPh": "Địa chỉ công ty (ghi trên hoá đơn)",
+    "momoOver": "Không dùng cho đơn > 50 triệu"
   }
 }
