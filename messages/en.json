@@ -1742,6 +1742,26 @@
     "changePackage": "Change",
     "emailInvoicePh": "Email for the VAT invoice",
     "addressPh": "Company address (on the invoice)",
-    "momoOver": "Not for orders > 50M"
+    "momoOver": "Not for orders > 50M",
+    "planLabel": "How to pay",
+    "perMonth": "/ month",
+    "plans": {
+      "deposit": {
+        "label": "First-month deposit",
+        "detail": "50% to start; the rest before the first month ends"
+      },
+      "month": {
+        "label": "Pay monthly",
+        "detail": "One full month; later months paid at the start of each month"
+      },
+      "6m": {
+        "label": "6 months prepaid",
+        "detail": "One payment for 6 months"
+      },
+      "12m": {
+        "label": "12 months prepaid",
+        "detail": "One payment for 12 months"
+      }
+    }
   }
 }

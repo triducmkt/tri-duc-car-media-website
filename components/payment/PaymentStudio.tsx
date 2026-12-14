@@ -7,7 +7,7 @@ import { Container } from "@/components/Container";
 import { FormStatus } from "@/components/forms/FormStatus";
 import { trackEvent } from "@/lib/tracking/grid";
 import { formatVnd, type Locale } from "@/lib/servicesCatalog";
-import { MIN_AMOUNT, MOMO_MAX, PAY_ITEMS, type MethodId } from "@/lib/payment/items";
+import { MIN_AMOUNT, MOMO_MAX, PAY_ITEMS, type MethodId, type PayItem } from "@/lib/payment/items";
 
 /** /thanh-toan — pick an item (package or quoted amount), payer, channel.
  *  Channels shown = those configured on the server (lib/payment/gateways.ts).
@@ -45,8 +45,46 @@ export function PaymentStudio({ methods, autoConfirm, preset }: { methods: Metho
   const effectiveMethod = method === "momo" && momoBlocked ? undefined : method;
   const money = (n: number) => formatVnd(n, locale);
 
-  const services = useMemo(() => PAY_ITEMS.filter((i) => i.kind === "service"), []);
-  const combos = useMemo(() => PAY_ITEMS.filter((i) => i.kind === "combo"), []);
+  // One card per service / combo; a monthly service's plans show under the list.
+  const cards = (kind: PayItem["kind"]) => PAY_ITEMS.filter((i) => i.kind === kind && PAY_ITEMS.find((j) => j.group === i.group) === i);
+  const services = useMemo(() => cards("service"), []);
+  const combos = useMemo(() => cards("combo"), []);
+  const plans = item?.plan ? PAY_ITEMS.filter((i) => i.group === item.group) : [];
+  const pickCard = (card: PayItem) => {
+    const same = PAY_ITEMS.find((i) => i.group === card.group && i.plan && i.plan === item?.plan);
+    const next = same ?? card;
+    setItemId(next.id);
+    trackEvent("pay_pick", { item: next.id });
+  };
+  const planPicker = () => plans.length ? (
+    <div className="flex flex-col gap-2.5">
+      <p className="text-sm font-semibold text-ink-muted">{t("planLabel")}</p>
+      <div className="grid gap-2.5 sm:grid-cols-2">
+        {plans.map((p) => {
+          const on = p.id === itemId;
+          return (
+            <button
+              key={p.id}
+              type="button"
+              aria-pressed={on}
+              onClick={() => {
+                setItemId(p.id);
+                trackEvent("pay_pick", { item: p.id });
+              }}
+              className={choice(on)}
+            >
+              <span className={radioDot(on)}>{on ? <Check size={12} strokeWidth={3} aria-hidden /> : null}</span>
+              <span className="flex min-w-0 flex-col">
+                <span className="font-semibold leading-snug">{t(`plans.${p.plan}.label`)}</span>
+                <span className="mt-1 font-display text-[15px] font-bold text-brand-700">{money(p.amount)}</span>
+                <span className="mt-0.5 text-xs leading-snug text-ink-muted">{t(`plans.${p.plan}.detail`)}</span>
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  ) : null;
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -193,7 +231,7 @@ export function PaymentStudio({ methods, autoConfirm, preset }: { methods: Metho
 
   return (
     <section className="hero-mesh relative pb-20 pt-28 text-ink sm:pb-24 sm:pt-32">
-      <Container className="grid gap-10 lg:grid-cols-[1fr_360px] lg:gap-12">
+      <Container className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-12">
         <div className="flex flex-col gap-4 lg:col-span-2">
           <p className="eyebrow-pill" data-tone="light">{t("eyebrow")}</p>
           <h1 className="font-serif text-3xl font-bold leading-tight sm:text-4xl lg:text-[44px]">{t("heading")}</h1>
@@ -229,19 +267,30 @@ export function PaymentStudio({ methods, autoConfirm, preset }: { methods: Metho
                 </div>
 
                 {mode === "package" && collapsed && item ? (
+                  <div className="flex flex-col gap-5">
                   <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
                     <div className="flex items-start gap-3 rounded-2xl bg-paper-soft p-4 sm:flex-1">
                       <span className={radioDot(true)}><Check size={12} strokeWidth={3} aria-hidden /></span>
                       <span className="flex min-w-0 flex-col">
                         <span className="font-semibold leading-snug">{item.name[locale]}</span>
                         <span className="mt-1 font-display text-[15px] font-bold text-brand-700">
-                          {money(item.amount)} <span className="font-sans text-xs font-medium text-ink-muted">· {item.covers[locale]}</span>
+                          {item.monthly ? (
+                            <>
+                              {money(item.monthly)} <span className="font-sans text-xs font-medium text-ink-muted">{t("perMonth")}</span>
+                            </>
+                          ) : (
+                            <>
+                              {money(item.amount)} <span className="font-sans text-xs font-medium text-ink-muted">· {item.covers[locale]}</span>
+                            </>
+                          )}
                         </span>
                       </span>
                     </div>
                     <button type="button" onClick={() => setCollapsed(false)} className="min-h-11 rounded-xl bg-brand-50 px-5 text-sm font-semibold text-brand-700 hover:bg-brand-100">
                       {t("changePackage")}
                     </button>
+                  </div>
+                  {planPicker()}
                   </div>
                 ) : mode === "package" ? (
                   <div className="flex flex-col gap-5">
@@ -253,23 +302,28 @@ export function PaymentStudio({ methods, autoConfirm, preset }: { methods: Metho
                         <p className="text-sm font-semibold text-ink-muted">{label as string}</p>
                         <div className="grid gap-2.5 sm:grid-cols-2">
                           {(list as typeof PAY_ITEMS).map((it) => {
-                            const on = itemId === it.id;
+                            const on = item?.group === it.group;
                             return (
                               <button
                                 key={it.id}
                                 type="button"
                                 aria-pressed={on}
-                                onClick={() => {
-                                  setItemId(it.id);
-                                  trackEvent("pay_pick", { item: it.id });
-                                }}
+                                onClick={() => pickCard(it)}
                                 className={choice(on)}
                               >
                                 <span className={radioDot(on)}>{on ? <Check size={12} strokeWidth={3} aria-hidden /> : null}</span>
                                 <span className="flex min-w-0 flex-col">
                                   <span className="font-semibold leading-snug">{it.name[locale]}</span>
                                   <span className="mt-1 font-display text-[15px] font-bold text-brand-700">
-                                    {money(it.amount)} <span className="font-sans text-xs font-medium text-ink-muted">· {it.covers[locale]}</span>
+                                    {it.monthly ? (
+                                      <>
+                                        {money(it.monthly)} <span className="font-sans text-xs font-medium text-ink-muted">{t("perMonth")}</span>
+                                      </>
+                                    ) : (
+                                      <>
+                                        {money(it.amount)} <span className="font-sans text-xs font-medium text-ink-muted">· {it.covers[locale]}</span>
+                                      </>
+                                    )}
                                   </span>
                                 </span>
                               </button>
@@ -278,6 +332,7 @@ export function PaymentStudio({ methods, autoConfirm, preset }: { methods: Metho
                         </div>
                       </div>
                     ))}
+                    {planPicker()}
                   </div>
                 ) : (
                   <div className="grid gap-3 sm:grid-cols-[1.2fr_1fr]">

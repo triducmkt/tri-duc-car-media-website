@@ -1742,6 +1742,26 @@
     "changePackage": "Đổi gói",
     "emailInvoicePh": "Email nhận hoá đơn VAT",
     "addressPh": "Địa chỉ công ty (ghi trên hoá đơn)",
-    "momoOver": "Không dùng cho đơn > 50 triệu"
+    "momoOver": "Không dùng cho đơn > 50 triệu",
+    "planLabel": "Cách thanh toán",
+    "perMonth": "/ tháng",
+    "plans": {
+      "deposit": {
+        "label": "Đặt cọc tháng đầu",
+        "detail": "Cọc 50% để bắt đầu, phần còn lại trả trước khi hết tháng đầu"
+      },
+      "month": {
+        "label": "Trả theo tháng",
+        "detail": "Trả đủ 1 tháng; các tháng sau trả đầu mỗi tháng"
+      },
+      "6m": {
+        "label": "Trọn gói 6 tháng",
+        "detail": "Trả 1 lần cho 6 tháng"
+      },
+      "12m": {
+        "label": "Trọn gói 12 tháng",
+        "detail": "Trả 1 lần cho 12 tháng"
+      }
+    }
   }
 }
