@@ -53,7 +53,8 @@ function onOpen() {
   SpreadsheetApp.getUi()
     .createMenu('📊 Tracking')
     .addItem('1. Thiết lập (chạy 1 lần)', 'setup')
-    .addItem('Cập nhật báo cáo + heatmap ngay', 'rebuildReports')
+    .addItem('Cập nhật báo cáo ngay', 'rebuildReports')
+    .addItem('Vẽ lại heatmap ngay', 'rebuildHeatmaps')
     .addItem('Xem TOKEN', 'showToken')
     .addToUi();
 }
@@ -76,9 +77,10 @@ function setup() {
   if (!props.getProperty('TOKEN')) props.setProperty('TOKEN', Utilities.getUuid().replace(/-/g, ''));
 
   ScriptApp.getProjectTriggers().forEach(function (t) {
-    if (t.getHandlerFunction() === 'rebuildReports') ScriptApp.deleteTrigger(t);
+    if (t.getHandlerFunction() === 'rebuildReports' || t.getHandlerFunction() === 'rebuildHeatmaps') ScriptApp.deleteTrigger(t);
   });
   ScriptApp.newTrigger('rebuildReports').timeBased().everyHours(1).create();
+  ensureHeatmapTrigger_();
 
   var warn = '';
   try {
@@ -245,19 +247,39 @@ function rebuildReports() {
   buildFunnel_(ss, pv, ev);
 
   // R_Sensors — every 1 cm sensor aggregated.
-  var agg = {};
-  se.forEach(function (r) {
-    var k = r[5] + '|' + r[6] + '|' + r[7];
-    var a = agg[k] || (agg[k] = { path: r[5], layout: r[6], id: r[7], row: r[8], col: r[9], hover: 0, moves: 0, clicks: 0, s: {} });
-    a.hover += Number(r[10]) || 0; a.moves += Number(r[11]) || 0; a.clicks += Number(r[12]) || 0; a.s[r[2]] = 1;
-  });
+  var agg = sensorAgg_(se);
   var aggRows = Object.keys(agg).map(function (k) {
     var a = agg[k];
     return [a.path, a.layout, a.id, a.row, a.col, a.hover, a.moves, a.clicks, Object.keys(a.s).length];
   });
   writeReport_(ss, 'R_Sensors', ['Đường dẫn', 'Layout', 'Sensor ID', 'Hàng (cm)', 'Cột (cm)', 'Rê chuột (ms)', 'Di chuột', 'Click', 'Số phiên chạm'], aggRows);
 
-  buildHeatmapTabs_(ss, agg);
+  // Heatmap tabs run in their own execution (rebuildHeatmaps, its own hourly trigger):
+  // right after these big report writes, Google times out on creating new tabs (15/12).
+  ensureHeatmapTrigger_();
+}
+
+/** Hourly (separate trigger): redraw the "HM " heatmap tabs from Sensors. */
+function rebuildHeatmaps() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  buildHeatmapTabs_(ss, sensorAgg_(rowsOf_(ss, 'Sensors')));
+}
+
+/** Older installs only have the rebuildReports trigger: add the heatmap one once. */
+function ensureHeatmapTrigger_() {
+  var has = ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === 'rebuildHeatmaps'; });
+  if (!has) ScriptApp.newTrigger('rebuildHeatmaps').timeBased().everyHours(1).create();
+}
+
+/** Sensors rows → one entry per page + layout + 1 cm cell. */
+function sensorAgg_(se) {
+  var agg = {};
+  se.forEach(function (r) {
+    var k = r[5] + '|' + r[6] + '|' + r[7];
+    var a = agg[k] || (agg[k] = { path: r[5], layout: r[6], id: r[7], row: r[8], col: r[9], hover: 0, moves: 0, clicks: 0, s: {} });
+    a.hover += Number(r[10]) || 0; a.moves += Number(r[11]) || 0; a.clicks += Number(r[12]) || 0; a.s[r[2]] = 1;
+  });
+  return agg;
 }
 
 // ───────────────────────── organic funnel (R_Funnel, R_Leads) ─────────────────────────
@@ -343,9 +365,12 @@ function buildFunnel_(ss, pv, ev) {
     leads.reverse());
 }
 
-/** One sheet tab per busiest page+layout: each spreadsheet cell = one 1 cm sensor. */
+/** One sheet tab per busiest page+layout: each spreadsheet cell = one 1 cm sensor.
+ *  Safe rebuild (fix 15/12): every heatmap is drawn on a temporary tab sized to fit
+ *  its grid first; the old "HM " tabs are deleted only after new ones exist. Before,
+ *  the old tabs were deleted first and a timeout / too-narrow new tab (26 columns for
+ *  a 61-column grid) left the Sheet with no heatmap at all. */
 function buildHeatmapTabs_(ss, agg) {
-  ss.getSheets().forEach(function (sh) { if (/^HM /.test(sh.getName())) ss.deleteSheet(sh); });
   var groups = {};
   Object.keys(agg).forEach(function (k) {
     var a = agg[k], g = a.path + '|' + a.layout;
@@ -355,36 +380,58 @@ function buildHeatmapTabs_(ss, agg) {
     grp.weight += score;
   });
   var top = Object.keys(groups).map(function (k) { return groups[k]; })
+    .filter(function (g) { return g.weight > 0; })
     .sort(function (a, b) { return b.weight - a.weight; }).slice(0, 8);
 
+  ss.getSheets().forEach(function (sh) { if (/^tmpHM /.test(sh.getName())) ss.deleteSheet(sh); }); // leftovers of a failed run
+  var made = [];
   top.forEach(function (g, i) {
-    var maxR = 0, maxC = 0;
-    g.cells.forEach(function (c) { maxR = Math.max(maxR, c[0]); maxC = Math.max(maxC, c[1]); });
-    maxR = Math.min(maxR, 399); maxC = Math.min(maxC, 59);
-    var grid = [];
-    for (var r = 0; r <= maxR; r++) { grid.push(new Array(maxC + 1).fill('')); }
-    g.cells.forEach(function (c) { if (c[0] <= maxR && c[1] <= maxC) grid[c[0]][c[1]] = (grid[c[0]][c[1]] || 0) + c[2]; });
-
     var name = ('HM ' + (i + 1) + ' ' + g.layout + ' ' + g.path).slice(0, 90);
-    var sh = ss.insertSheet(name);
-    sh.getRange(1, 1).setValue('Heatmap 1 cm — ' + g.path + ' (' + g.layout + '). Mỗi ô = 1 sensor 1×1 cm. Điểm = click×5 + giây rê chuột.');
-    var header = [''];
-    for (var c = 0; c <= maxC; c++) header.push(c);
-    sh.getRange(2, 1, 1, header.length).setValues([header]).setFontSize(7);
-    var body = grid.map(function (row, r) { return [r].concat(row); });
-    var range = sh.getRange(3, 2, body.length, maxC + 1);
-    sh.getRange(3, 1, body.length, maxC + 2).setValues(body).setFontSize(7).setHorizontalAlignment('center');
-    sh.setColumnWidths(1, maxC + 2, 22);
-    sh.setRowHeights(3, body.length, 22);
-    sh.setFrozenRows(2);
-    sh.setFrozenColumns(1);
-    var rule = SpreadsheetApp.newConditionalFormatRule()
-      .setGradientMinpointWithValue('#dbe7fd', SpreadsheetApp.InterpolationType.NUMBER, '0')
-      .setGradientMidpointWithValue('#f0c069', SpreadsheetApp.InterpolationType.PERCENTILE, '60')
-      .setGradientMaxpointWithValue('#c7452f', SpreadsheetApp.InterpolationType.MAX, '')
-      .setRanges([range]).build();
-    sh.setConditionalFormatRules([rule]);
+    var sh = null;
+    try {
+      var maxR = 0, maxC = 0;
+      g.cells.forEach(function (c) { maxR = Math.max(maxR, c[0]); maxC = Math.max(maxC, c[1]); });
+      maxR = Math.min(maxR, 399); maxC = Math.min(maxC, 59);
+      var grid = [];
+      for (var r = 0; r <= maxR; r++) { grid.push(new Array(maxC + 1).fill('')); }
+      g.cells.forEach(function (c) { if (c[0] <= maxR && c[1] <= maxC) grid[c[0]][c[1]] = (grid[c[0]][c[1]] || 0) + c[2]; });
+      var header = [''];
+      for (var c = 0; c <= maxC; c++) header.push(c);
+      var body = grid.map(function (row, r) { return [r].concat(row); });
+
+      sh = ss.insertSheet('tmp' + name, ss.getNumSheets());
+      fitSheet_(sh, body.length + 2, maxC + 2);
+      sh.getRange(1, 1).setValue('Heatmap 1 cm — ' + g.path + ' (' + g.layout + '). Mỗi ô = 1 sensor 1×1 cm. Điểm = click×5 + giây rê chuột.');
+      sh.getRange(2, 1, 1, header.length).setValues([header]);
+      sh.getRange(3, 1, body.length, maxC + 2).setValues(body);
+      sh.getRange(2, 1, body.length + 1, maxC + 2).setFontSize(7).setHorizontalAlignment('center');
+      sh.setColumnWidths(1, maxC + 2, 22);
+      sh.setRowHeights(3, body.length, 22);
+      sh.setFrozenRows(2);
+      sh.setFrozenColumns(1);
+      var rule = SpreadsheetApp.newConditionalFormatRule()
+        .setGradientMinpointWithValue('#dbe7fd', SpreadsheetApp.InterpolationType.NUMBER, '0')
+        .setGradientMidpointWithValue('#f0c069', SpreadsheetApp.InterpolationType.PERCENTILE, '60')
+        .setGradientMaxpointWithValue('#c7452f', SpreadsheetApp.InterpolationType.MAX, '')
+        .setRanges([sh.getRange(3, 2, body.length, maxC + 1)]).build();
+      sh.setConditionalFormatRules([rule]);
+      SpreadsheetApp.flush();
+      made.push([sh, name]);
+    } catch (err) {
+      console.error('Heatmap ' + name + ' failed: ' + err);
+      if (sh) { try { ss.deleteSheet(sh); } catch (e2) { /* ignore */ } }
+    }
   });
+  if (!made.length) return; // nothing new drawn → keep the previous heatmaps
+  ss.getSheets().forEach(function (sh) { if (/^HM /.test(sh.getName())) ss.deleteSheet(sh); });
+  made.forEach(function (m) { m[0].setName(m[1]); });
+}
+
+/** Resize a sheet to exactly rows × cols (a new tab is 1000 × 26). */
+function fitSheet_(sh, rows, cols) {
+  var mc = sh.getMaxColumns(), mr = sh.getMaxRows();
+  if (mc < cols) sh.insertColumnsAfter(mc, cols - mc); else if (mc > cols) sh.deleteColumns(cols + 1, mc - cols);
+  if (mr < rows) sh.insertRowsAfter(mr, rows - mr); else if (mr > rows) sh.deleteRows(rows + 1, mr - rows);
 }
 
 // ───────────────────────── data dictionary ─────────────────────────
