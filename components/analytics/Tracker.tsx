@@ -115,11 +115,11 @@ export function Tracker() {
       role="dialog"
       aria-live="polite"
       aria-label={t("title")}
-      className="fixed inset-x-3 bottom-[4.25rem] z-[60] mx-auto max-w-xl rounded-2xl bg-ink text-white shadow-[0_20px_60px_-20px_rgba(0,0,0,0.6)] ring-1 ring-white/10 sm:bottom-5 sm:left-5 sm:right-auto"
+      className="fixed inset-x-3 bottom-[4.25rem] z-[60] mx-auto max-w-xl rounded-2xl bg-ink text-white shadow-[0_20px_60px_-20px_rgba(0,0,0,0.6)] ring-1 ring-white/10 sm:left-5 sm:right-auto lg:bottom-5"
     >
-      {/* Phone, collapsed: one short line + the two choices (~70px tall). */}
-      <div className={expanded ? "hidden" : "flex items-center gap-2.5 px-3.5 py-2.5 sm:hidden"}>
-        <p className="min-w-0 flex-1 text-xs leading-snug text-white/80">
+      {/* Collapsed: one short line + the two choices (~70px tall), so it never hides the hero buttons or film. */}
+      <div className={expanded ? "hidden" : "flex items-center gap-2.5 px-3.5 py-2.5 sm:gap-4 sm:px-5"}>
+        <p className="min-w-0 flex-1 text-xs leading-snug text-white/80 sm:text-sm">
           {t("short")}{" "}
           <button
             type="button"
@@ -134,22 +134,22 @@ export function Tracker() {
           <button
             type="button"
             onClick={() => decide("granted")}
-            className="min-h-9 px-3.5 text-xs rounded-full bg-brand-500 font-bold text-ink hover:bg-brand-400"
+            className="min-h-9 px-3.5 text-xs sm:min-h-11 sm:px-5 sm:text-sm rounded-full bg-brand-500 font-bold text-ink hover:bg-brand-400"
           >
             {t("accept")}
           </button>
           <button
             type="button"
             onClick={() => decide("denied")}
-            className="min-h-9 px-3.5 text-xs rounded-full font-semibold text-white ring-1 ring-inset ring-white/25 hover:bg-white/5"
+            className="min-h-9 px-3.5 text-xs sm:min-h-11 sm:px-5 sm:text-sm rounded-full font-semibold text-white ring-1 ring-inset ring-white/25 hover:bg-white/5"
           >
             {t("decline")}
           </button>
         </div>
       </div>
 
-      {/* Full card: always from sm up; on phones after "Chi tiết". */}
-      <div className={`p-5 ${expanded ? "block" : "hidden sm:block"}`}>
+      {/* Full card after "Chi tiết". */}
+      <div className={`p-5 ${expanded ? "block" : "hidden"}`}>
         <p className="font-display text-base font-semibold">{t("title")}</p>
         <p className="mt-1.5 text-sm leading-relaxed text-white/70">{t("body")}</p>
         <details className="mt-2 text-sm text-white/60" open={expanded || undefined}>

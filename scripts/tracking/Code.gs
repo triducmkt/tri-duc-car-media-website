@@ -322,7 +322,7 @@ function buildHeroFilm_(ss, ev) {
     var v = views[k], id = v.day + '|' + v.layout;
     var a = rows[id] || (rows[id] = [v.day, v.layout, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
     var on = function (i, yes) { if (yes) a[i]++; };
-    on(2, v.steps.view); on(3, v.steps.countdown); on(4, v.steps.skip); on(5, v.steps.play); on(6, v.steps.now);
+    on(2, v.steps.view); on(3, v.steps.countdown); on(4, v.steps.skip && !v.steps.play); on(5, v.steps.play); on(6, v.steps.now);
     on(7, v.max >= 25); on(8, v.max >= 50); on(9, v.max >= 75); on(10, v.max >= 100);
     on(11, v.steps.heard); on(12, v.steps.cta); on(13, v.steps.error); a[14] += v.watched;
   });

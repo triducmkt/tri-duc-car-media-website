@@ -21,16 +21,18 @@ import { trackEvent, TRACK_READY_EVENT } from "@/lib/tracking/grid";
 const COUNT_S = 3;
 const SETTLE_MS = 350; // no scrolling for this long = the visitor has stopped
 const SHOW = 0.6; // share of the film that must be on screen to start
-const HIDE = 0.35; // below this it is off screen: cancel or pause
-const OUTRO_AT = 25.9; // last scene: its headline sits under the phone controls
+const HIDE = 0.35; // below this it is off screen: pause
+const MOVED_PX = 60; // scrolling this far during the countdown = moving on: cancel
+const OUTRO_AT = 25.9; // last scene: the corner controls would cover its headline and portrait (a tap still pauses)
 const CARD_AT = 28; // from here the Zalo button is drawn in the film itself
 const ZALO_URL = "https://zalo.me/0769918685";
 const RING = 2 * Math.PI * 34;
 
+type Cut = "ngang" | "doc";
 type Phase = "idle" | "counting" | "playing" | "paused" | "ended";
 
 /** 16:9 from 640px up, 9:16 on phones. */
-const pickCut = () => (window.matchMedia("(min-width: 640px)").matches ? "ngang" : "doc");
+const pickCut = (): Cut => (window.matchMedia("(min-width: 640px)").matches ? "ngang" : "doc");
 
 export function HeroFilm() {
   const t = useTranslations("heroFilm");
@@ -41,10 +43,12 @@ export function HeroFilm() {
   const [muted, setMuted] = useState(true);
   const [started, setStarted] = useState(false);
   const [card, setCard] = useState(false);
+  // The cut that was loaded keeps its own frame, also when the phone is turned.
+  const [cut, setCut] = useState<Cut | null>(null);
   const [outro, setOutro] = useState(false);
 
   // Values the listeners need without re-subscribing.
-  const s = useRef({ phase: "idle" as Phase, autoPaused: false, dismissed: false, viewed: false, countAt: 0, watched: 0, last: 0, sent: 0, marks: 0 });
+  const s = useRef({ phase: "idle" as Phase, autoPaused: false, dismissed: false, viewed: false, countAt: 0, countY: 0, watched: 0, last: 0, sent: 0, marks: 0 });
   const setPhase = useCallback((p: Phase) => {
     s.current.phase = p;
     setPhaseState(p);
@@ -53,7 +57,7 @@ export function HeroFilm() {
   const send = useCallback((step: string, props: Record<string, string | number | boolean> = {}) => {
     const v = videoRef.current;
     trackEvent(`hero_film_${step}`, {
-      cut: pickCut(),
+      cut: v?.dataset.cut ?? pickCut(),
       sec: Math.round((v?.currentTime ?? 0) * 10) / 10,
       sound: v ? !v.muted : false,
       ...props,
@@ -63,9 +67,10 @@ export function HeroFilm() {
   const load = useCallback(() => {
     const v = videoRef.current;
     if (!v || v.dataset.cut) return;
-    const cut = pickCut();
-    v.dataset.cut = cut;
-    v.src = `/video/hero-film-${cut}-v1.mp4`;
+    const picked = pickCut();
+    v.dataset.cut = picked;
+    setCut(picked);
+    v.src = `/video/hero-film-${picked}-v1.mp4`;
     v.load();
   }, []);
 
@@ -129,6 +134,7 @@ export function HeroFilm() {
       if (st.phase !== "idle" || st.dismissed || manualOnly || document.hidden || share() < SHOW) return;
       load();
       st.countAt = performance.now();
+      st.countY = window.scrollY;
       setCount(COUNT_S);
       setPhase("counting");
       send("countdown");
@@ -144,8 +150,8 @@ export function HeroFilm() {
     const check = () => {
       const v = share();
       if (!st.viewed) announce();
+      if (st.phase === "counting" && (v < HIDE || Math.abs(window.scrollY - st.countY) > MOVED_PX)) cancel("scroll");
       if (v < HIDE) {
-        cancel("scroll");
         if (st.phase === "playing") {
           st.autoPaused = true;
           video.pause();
@@ -176,7 +182,9 @@ export function HeroFilm() {
       report();
     };
     const onReady = () => {
-      announce();
+      // Seen before consent was given: that view was not recorded, so send it again.
+      if (st.viewed) send("view", { auto: !manualOnly });
+      else announce();
       if (st.phase === "playing") send("play", { how: "before-consent" });
     };
 
@@ -241,13 +249,15 @@ export function HeroFilm() {
     // Early on, restart so the voice is heard from its first sentence.
     if (on && v.currentTime < 12) {
       v.currentTime = 0;
-      s.current.marks = 0;
     }
     if (on && phase !== "playing") void play("resume", true);
     send("sound", { on });
   }
 
   const cover = !started;
+  // Class for the 9:16 cut, the 16:9 cut, or (nothing loaded yet) both by screen width.
+  const byCut = (doc: string, wide: string, both: string) => (cut === "doc" ? doc : cut === "ngang" ? wide : both);
+  const watch = "btn-gradient inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-full bg-brand-500 px-6 text-base font-bold text-white";
   const chip = "inline-flex min-h-11 items-center gap-2 rounded-full bg-ink/70 px-4 text-sm font-semibold text-white backdrop-blur transition hover:bg-ink/85";
 
   return (
@@ -256,9 +266,9 @@ export function HeroFilm() {
       id="phim-hero"
       role="region"
       aria-label={t("label")}
-      className="card-premium is-static relative mx-auto w-full max-w-[22rem] rounded-3xl p-1.5 text-left sm:max-w-none sm:p-2"
+      className={`card-premium is-static relative mx-auto w-full rounded-3xl p-1.5 text-left sm:p-2 ${byCut("max-w-[22rem]", "", "max-w-[22rem] sm:max-w-none")}`}
     >
-      <div className="relative aspect-[9/16] overflow-hidden rounded-[1.25rem] sm:aspect-video">
+      <div className={`relative overflow-hidden rounded-[1.25rem] ${byCut("aspect-[9/16]", "aspect-video", "aspect-[9/16] sm:aspect-video")}`}>
         <video
           ref={videoRef}
           className="absolute inset-0 h-full w-full object-cover"
@@ -292,7 +302,7 @@ export function HeroFilm() {
         )}
 
         {phase === "counting" && (
-          <div className="absolute inset-0 grid place-items-center bg-ink/50 text-white">
+          <div className="absolute inset-0 grid place-items-center bg-ink/50 text-white backdrop-blur-md">
             <div className="flex flex-col items-center gap-3" aria-live="polite">
               <div className="relative grid h-24 w-24 place-items-center rounded-full bg-ink/55 backdrop-blur">
                 <svg viewBox="0 0 80 80" className="absolute inset-0 -rotate-90" aria-hidden>
@@ -314,17 +324,16 @@ export function HeroFilm() {
                 </span>
               </div>
               <span className="rounded-full bg-ink/70 px-4 py-1.5 text-base font-semibold backdrop-blur">{t("soon")}</span>
+              <button type="button" onClick={() => void play("now", true)} className={`${watch} mt-1`}>
+                <Play className="h-4 w-4" fill="currentColor" aria-hidden /> {t("playNow")}
+              </button>
             </div>
           </div>
         )}
 
-        {(phase === "counting" || (phase === "idle" && !started)) && (
-          <button
-            type="button"
-            onClick={() => void play("now", true)}
-            className="btn-gradient absolute bottom-4 left-1/2 inline-flex min-h-12 -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-brand-500 px-6 text-base font-bold text-white sm:bottom-5"
-          >
-            <Play className="h-4 w-4" fill="currentColor" aria-hidden /> {phase === "counting" ? t("playNow") : t("play")}
+        {phase === "idle" && !started && (
+          <button type="button" onClick={() => void play("now", true)} className={`${watch} absolute bottom-4 left-1/2 -translate-x-1/2 sm:bottom-5`}>
+            <Play className="h-4 w-4" fill="currentColor" aria-hidden /> {t("play")}
           </button>
         )}
 
@@ -336,12 +345,12 @@ export function HeroFilm() {
             rel="noopener noreferrer"
             aria-label={t("zalo")}
             onClick={() => send("cta", { channel: "zalo" })}
-            className="absolute left-[8%] top-[82.5%] h-[9.5%] w-[84%] rounded-full sm:left-[39.5%] sm:top-[73%] sm:h-[10.5%] sm:w-[23%]"
+            className={`absolute rounded-full ${byCut("left-[8%] top-[82.5%] h-[9.5%] w-[84%]", "left-[39.5%] top-[73%] h-[10.5%] w-[23%]", "hidden")}`}
           />
         )}
 
-        {started && (phase === "playing" || phase === "paused") && (
-          <div className={`absolute right-3 top-3 flex gap-2 sm:right-4 sm:top-4 ${outro ? "max-sm:hidden" : ""}`}>
+        {started && !outro && (phase === "playing" || phase === "paused") && (
+          <div className="absolute right-3 top-3 flex gap-2 sm:right-4 sm:top-4">
             {phase === "playing" && (
               <button type="button" onClick={toggle} aria-label={t("pause")} className={`${chip} w-11 justify-center px-0`}>
                 <Pause className="h-4 w-4" fill="currentColor" aria-hidden />
@@ -354,12 +363,12 @@ export function HeroFilm() {
           </div>
         )}
       </div>
-      {/* Straddles the bottom edge, so it never covers the Zalo card. */}
+      {/* Straddles the top edge: clear of the Zalo card and of the bars at the bottom of a phone. */}
       {phase === "ended" && (
         <button
           type="button"
           onClick={() => void play("replay", true)}
-          className="card-premium absolute -bottom-6 left-1/2 inline-flex min-h-11 -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full px-5 text-base font-semibold text-ink"
+          className="card-premium absolute -top-6 left-1/2 inline-flex min-h-11 -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full px-5 text-base font-semibold text-ink"
         >
           <RotateCcw className="h-4 w-4" aria-hidden /> {t("replay")}
         </button>
