@@ -28,6 +28,16 @@ Chạy trong thư mục làm việc `D:\My Agents\Tools\video-studio\work\hero-t
 - `portrait.py`: tách nền ảnh vest.
 - `voice_metrics.py`, `voice_build.py`: đo từng câu của ba lượt thu, lọc ồn, ghép bản đọc 30 giây và trộn nhạc.
 
+## Phim (`film/`, dựng bằng Cinetic + Skia)
+
+Chạy trong thư mục làm việc ở trên, bằng Python của Cinetic (`D:\My Agents\Tools\cinetic\.venv`).
+
+- `prep.py <đoạn>`: `seg/` → `clean/`: cân sáng cố định theo đoạn, mờ biển số bám theo xe, xóa chữ tiếng Anh, thay tin nhắn trên điện thoại.
+- `film.py`: 6 cảnh, hai bố cục `h` (1920×1080) và `v` (1080×1920). Mốc giây nằm ngay trong từng hàm `s1`…`s6`.
+- `render.py h|v <tỉ lệ> <từ giây> <tới giây> <file>`: render một đoạn. Nháp dùng tỉ lệ 0.5, bản cuối 1.
+- `sfx.py`: tạo tiếng động bằng công thức, trộn với bản đọc đã duyệt ra `voice/out/phim.wav`.
+- `mkfont.py`: ghép font của website thành ttf đủ dấu. `donggoi.sh` + `RENDER.bat`: gói cho máy ROG render bản cuối.
+
 ## Chờ anh Đức
 
-Nghe và duyệt bản đọc.
+Xem bản nháp, chốt nhịp. Sau đó render bản cuối trên ROG rồi mới bàn việc gắn lên trang chủ.

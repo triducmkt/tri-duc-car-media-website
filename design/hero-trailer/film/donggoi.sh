@@ -1,0 +1,2 @@
+# gom đủ file cho máy ROG vào goi-rog/
+cd "/d/My Agents/Tools/video-studio/work/hero-trailer"; mkdir -p goi-rog/voice/out; cp film.py render.py goi-rog/; cp "/d/My Agents/Tools/cinetic/skills/cinetic-studio/scripts/lettering.py" "/d/My Agents/Tools/cinetic/LICENSE" goi-rog/cinetic/; cp -r clean fonts assets goi-rog/; rm -f goi-rog/clean/c5b.mp4; cp voice/out/phim.wav goi-rog/voice/out/; du -sh goi-rog

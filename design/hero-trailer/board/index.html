@@ -85,6 +85,8 @@ audio{display:block;width:100%;margin-top:10px}
 .takes{width:100%;border-collapse:collapse;font-size:16px;line-height:1.5}.takes th{text-align:left;font-size:14px;color:var(--b8)}.takes th,.takes td{padding:12px 14px 12px 0;border-top:1px solid var(--line);vertical-align:top}.takes thead th{border:0}.takes td:nth-child(2){white-space:nowrap}
 .takes td:nth-child(3){min-width:190px}.takes td:first-child{min-width:220px}
 .takes audio{margin:0;min-width:210px;height:40px}.scroll{overflow-x:auto}
+.film{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,.76fr);gap:28px;align-items:start;padding-bottom:44px}.film figure{margin:0}
+.film video{display:block;width:100%;height:auto;border-radius:18px;background:#0b1220;box-shadow:0 0 0 1px var(--line),0 24px 50px -26px rgba(1,92,224,.45)}.film figcaption{margin-top:10px;font-size:15px}
 /* lựa chọn */
 .pick{padding:44px 0;background:#f5f7fb;border-top:1px solid var(--line)}
 .pick .in{display:grid;gap:36px}
@@ -95,7 +97,7 @@ li h3{font:700 18px/1.4 var(--sans)}li p{margin-top:4px}.lic{font-size:15px;colo
 .tag{display:inline-block;margin-left:8px;padding:1px 10px;border-radius:99px;background:var(--b8);color:#fff;font-size:13px;font-weight:700;vertical-align:2px}
 @media(max-width:760px){
  .pair{grid-template-columns:minmax(0,1fr)}.v{width:min(72%,300px);justify-self:center}
- .notes,.two,.shots{grid-template-columns:minmax(0,1fr)}
+ .notes,.two,.shots,.film{grid-template-columns:minmax(0,1fr)}.fv{width:min(78%,320px);justify-self:center}
  .time a{font-size:13px}.time a span{display:none}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -104,16 +106,20 @@ li h3{font:700 18px/1.4 var(--sans)}li p{margin-top:4px}.lic{font-size:15px;colo
 <body>
 <header class="in">
  <h1>30 ngày vắng chủ</h1>
- <p>Bảng khung hình trailer 30 giây, vòng 2 theo góp ý của anh Đức ngày 26/12: cảnh điện thoại, cảnh tư vấn, màn Zalo và giọng đọc đều đã đổi. Đây là ảnh tĩnh để duyệt, chưa phải clip.</p>
+ <p>Bản nháp chuyển động có giọng anh Đức và nhạc, để duyệt nhịp. Hình đang ở cỡ nhỏ, bản cuối sẽ nét gấp đôi.</p>
  <a class="go" href="https://claude.ai/artifact/UnxFA8MjLFFFb1wn9926Fy">Xem bản mẫu động màn Zalo</a>
  <nav class="time" id="time" aria-label="Sáu cảnh theo giây"></nav>
 </header>
+<section class="film in" id="phim">
+ <figure class="fh"><video controls playsinline preload="metadata" poster="video/bia-ngang.jpg" src="video/nhap-ngang.mp4" width="960" height="540"></video><figcaption>Bản ngang, cho máy tính</figcaption></figure>
+ <figure class="fv"><video controls playsinline preload="metadata" poster="video/bia-doc.jpg" src="video/nhap-doc.mp4" width="540" height="960"></video><figcaption>Bản dọc, cho điện thoại</figcaption></figure>
+</section>
 <main id="scenes"></main>
 <section class="pick" id="giong"><div class="in">
  <div class="mix"><h2>Nghe thử bản đọc</h2><p>Dài 30 giây, đặt đúng mốc từng cảnh. Nhạc tự lùi khi có giọng, rút dần ở cảnh 4 rồi bật lại ở giây 21.</p><h3 style="margin-top:18px">Giọng và nhạc House Vibes</h3><audio controls preload="none" src="audio/doc-nhac.mp3"></audio><h3 style="margin-top:18px">Chỉ có giọng</h3><audio controls preload="none" src="audio/doc.mp3"></audio></div>
  <div><h2>Câu nào lấy ở lượt thu nào</h2><p>Lượt 3 có năng lượng tốt nhất nên lấy nhiều nhất, câu nào lượt khác rõ chữ hơn thì đổi. Em chọn bằng máy: đo độ to, độ rõ, tốc độ, ngữ điệu và nhận dạng lại từng chữ. Em không nghe được bằng tai, nên anh nghe lại rồi chốt.</p><div class="scroll"><table class="takes"><thead><tr><th>Câu</th><th>Lấy từ</th><th>Vì sao</th><th>Nghe</th></tr></thead><tbody id="takes"></tbody></table></div></div>
  <div class="two">
-  <div><h3>Nguồn clip</h3><p>Hai clip điện thoại đã tải là clip anh Đức chọn. Clip toàn cảnh chưa tải, đang dùng khung xem thử. Cả ba theo <a href="https://www.pexels.com/license/" target="_blank" rel="noopener">giấy phép Pexels</a>: dùng miễn phí cho web và quảng cáo, được chỉnh sửa. Không được ngụ ý người trong hình giới thiệu dịch vụ của mình.</p></div>
+  <div><h3>Nguồn clip</h3><p>Hai clip điện thoại đã tải là clip anh Đức chọn. Clip toàn cảnh anh đã duyệt. Cả ba theo <a href="https://www.pexels.com/license/" target="_blank" rel="noopener">giấy phép Pexels</a>: dùng miễn phí cho web và quảng cáo, được chỉnh sửa. Không được ngụ ý người trong hình giới thiệu dịch vụ của mình.</p></div>
   <div><h3>Nhạc</h3><p>House Vibes, Alejandro Magaña, theo <a href="https://mixkit.co/license/#musicFree" target="_blank" rel="noopener">giấy phép miễn phí của Mixkit</a>: dùng được cho web, mạng xã hội và quảng cáo online, không dùng cho tivi, radio. Đây là bài tạm theo ý anh.</p></div>
  </div>
 </div></section>
