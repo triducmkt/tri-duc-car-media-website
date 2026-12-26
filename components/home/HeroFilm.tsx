@@ -38,6 +38,7 @@ export function HeroFilm() {
   const t = useTranslations("heroFilm");
   const boxRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const ringRef = useRef<SVGCircleElement>(null);
   const [phase, setPhaseState] = useState<Phase>("idle");
   const [count, setCount] = useState(COUNT_S);
   const [muted, setMuted] = useState(true);
@@ -142,6 +143,8 @@ export function HeroFilm() {
       tick = window.setInterval(() => {
         if (st.phase !== "counting") return window.clearInterval(tick);
         const left = COUNT_S - (performance.now() - st.countAt) / 1000;
+        // One clock for the ring and the number: a slow phone cannot show them out of step.
+        ringRef.current?.style.setProperty("stroke-dashoffset", String((RING * Math.max(0, left)) / COUNT_S));
         if (left > 0) return setCount(Math.ceil(left));
         window.clearInterval(tick);
         void play("auto", false);
@@ -316,7 +319,9 @@ export function HeroFilm() {
                     strokeWidth="4"
                     strokeLinecap="round"
                     className="film-ring text-brand-400"
-                    style={{ strokeDasharray: RING, ["--ring" as string]: RING, animationDuration: `${COUNT_S}s` }}
+                    style={{ strokeDasharray: RING }}
+                    strokeDashoffset={RING}
+                    ref={ringRef}
                   />
                 </svg>
                 <span key={count} className="film-count font-display text-4xl font-bold tabular-nums" aria-hidden>
