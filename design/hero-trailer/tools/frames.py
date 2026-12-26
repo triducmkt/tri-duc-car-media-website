@@ -17,7 +17,7 @@ def go(src,n,box,w,**k):
 # cáº£nh 1 giá»¯ tÃ´ng tá»i cÃ³ chá»§ ÄÃ­ch, chá» má» vÃ¹ng tá»i vá»«a Äá»§ tháº¥y chi tiáº¿t
 go('c1a','dt-reo',(120,60,1720,960),1100,mid=92,black=.2,wb=.4)
 go('c1b','dt-sang',(520,250,1500,801),1100,mid=56,black=.22,wb=.3,sat=.92)
-go('c1c','vp-rong',(40,20,1280,718),1100,mid=165,black=.2,wb=.55,sat=1.1)
+go('c1c','vp-rong',(80,40,2560,1436),1600,mid=165,black=.2,wb=.55,sat=1.1)
 go('c2k3','tu-van',(0,430,1080,1870),810,mid=142)
 go('c2a','ap-vao',(90,420,900,1500),720,mid=140)
 go('c3','lam-viec',(860,20,1920,815),960,mid=135)

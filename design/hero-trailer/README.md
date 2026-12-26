@@ -11,7 +11,7 @@ Yêu cầu của anh Đức cho phần này: `docs/dna/`.
 
 | Cảnh | Nguồn | Đoạn dùng |
 |---|---|---|
-| 1 | Pexels 5740989 → 7821643 → 7643841 | giây 0–1,3 → 4–5,4 → 6–7,3. Clip thứ ba chờ anh Đức duyệt, chưa tải |
+| 1 | Pexels 5740989 → 7821643 → 7643841 | giây 0–1,3 → 4–5,4 → 5,5–6,8. Đã tải đủ cả ba (`dl/`) |
 | 2 | `20250912_152244.mp4`, `IMG_8113.mov` | giây 6–9; giây 12–16 (dự phòng `IMG_8114`, `IMG_8122`) |
 | 3 | `20250912_141814.mp4` | phút 6:40 |
 | 4 | đồ họa | |
@@ -30,4 +30,4 @@ Chạy trong thư mục làm việc `D:\My Agents\Tools\video-studio\work\hero-t
 
 ## Chờ anh Đức
 
-Duyệt tải clip toàn cảnh 7643841; thu lại một câu AP Car Care có chữ "hơn"; nghe và duyệt bản đọc.
+Nghe và duyệt bản đọc.

@@ -55,4 +55,5 @@ Công cụ: `design/hero-trailer/tools/grade.py`.
 |---|---|---|
 | [Pexels 5740989](https://www.pexels.com/video/man-picking-up-his-phone-5740989/) | giây 0–2,5 | Điện thoại reo. Từ giây 7 lộ mặt người phương Tây, không dùng |
 | [Pexels 7821643](https://www.pexels.com/video/notification-on-a-phone-7821643/) | giây 4–6 | Màn hình sáng lên. Thay thông báo tiếng Anh bằng tin của tiệm |
+| [Pexels 7643841](https://www.pexels.com/video/businessman-talking-on-the-phone-in-the-conference-room-while-using-his-laptop-7643841/) | giây 5,5–6,8 | Toàn cảnh văn phòng, diễn viên châu Á vừa nghe máy vừa chỉnh kính |
 | `IMG_8113.mov` (Khang Vũ, 11/7/2026) | giây 12–16 | Anh Đức và chị chủ đứng ngoài xưởng, quay từ sau lưng |

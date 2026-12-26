@@ -4,6 +4,8 @@ Dòng mới nhất ở trên. Cột "Thành quy tắc" trỏ về mã trong DNA.
 
 | Ngày | Yêu cầu | Thành quy tắc |
 |---|---|---|
+| 26/12/2026 | Không cần chữ "hơn", ghi và đọc "60%" (thay dòng "hơn 60%" bên dưới) | DNA mục 1 |
+| 26/12/2026 | Duyệt clip toàn cảnh văn phòng Pexels 7643841 cho cảnh 1 | sổ clip |
 | 26/12/2026 | Rất thích đổi góc máy liên tục: đang cận cảnh macro điện thoại thì tích tắc sang toàn cảnh văn phòng | B1 |
 | 26/12/2026 | Tìm clip theo câu mô tả của Pexels cho nhanh | mục "Cách tìm B-roll" |
 | 26/12/2026 | Clip phải đúng từ khóa, nét, không rõ mặt; rõ mặt thì phải là người châu Á hoặc Việt Nam; tự soi bằng mắt | B2–B5 |

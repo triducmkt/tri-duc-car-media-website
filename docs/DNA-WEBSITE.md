@@ -10,7 +10,7 @@ Tra nhanh: `npm run dna -- <từ khóa>` (vd `npm run dna -- broll`). Kiểm: `n
 - **Khách:** chủ cơ sở dịch vụ 30–55 tuổi, bận, xem trên điện thoại, tin người làm thật.
 - **Lời hứa:** chủ vắng 30 ngày, việc vẫn chạy. Câu chốt: *chủ vắng,* **KHÁCH VẪN ĐÔNG.**
 - **Cảm giác:** tối giản, hiện đại, đáng tin, có chiều sâu kính mờ nhẹ. Đơn giản nhưng phải cao cấp và tinh tế, không sơ sài.
-- **Bằng chứng số:** AP Car Care ghi **"hơn 60%"** doanh thu từ khách quay lại (không ghi "60%").
+- **Bằng chứng số:** AP Car Care ghi **"60%"** doanh thu từ khách quay lại, không cần chữ "hơn" (anh Đức chốt lại 26/12/2026).
 
 ## 2. Bảng tra theo mảng
 
