@@ -14,6 +14,7 @@
 | U10 | Phim hero: khách **dừng lại** ở màn phim thì hiện vòng đếm 3 giây rồi phim tự chạy; lướt đi là hủy đếm. Tự chạy thì tắt tiếng, có nút bật tiếng rõ ràng. | 26/12/2026 |
 | U11 | Mọi phần tương tác mới ở hero phải có sự kiện đo và tới được Sheet trước khi báo xong. | 26/12/2026 |
 | U12 | Mở trang chủ là **phim tràn viền**, không cắt hình: màn ngang 16:9, màn dọc 9:16. Màn lớn hơn Full HD giữ 1920×1080, bo góc nhẹ, bóng premium để không mờ. Lướt xuống mới tới headline bên trái, cụm ảnh bên phải. | 26/12/2026 |
+| U13 | Số điện thoại hiện ra ở đâu cũng phải **bấm được**, kể cả số vẽ trong phim: chép số và mở Zalo, có báo "Đã chép số". | 26/12/2026 |
 
 ## Ghi chú kỹ thuật
 

@@ -407,7 +407,9 @@
     "pause": "Pause",
     "resume": "Resume",
     "replay": "Watch again",
-    "zalo": "Chat with Đức on Zalo"
+    "zalo": "Chat with Đức on Zalo",
+    "number": "Copy 0769 918 685 and open Zalo",
+    "copied": "Number copied, opening Zalo"
   },
   "reel": {
     "eyebrow": "A working session with Trí Đức",

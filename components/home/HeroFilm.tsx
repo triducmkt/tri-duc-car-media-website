@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { Pause, Play, RotateCcw, Volume2, VolumeX } from "lucide-react";
+import { Check, Pause, Play, RotateCcw, Volume2, VolumeX } from "lucide-react";
 import { trackEvent, TRACK_READY_EVENT } from "@/lib/tracking/grid";
 
 /**
@@ -32,9 +32,35 @@ const MOVED_PX = 60; // scrolling this far during the countdown = moving on: can
 const OUTRO_AT = 25.9; // last scene: the corner controls would cover its headline and portrait (a tap still pauses)
 const CARD_AT = 28; // from here the Zalo button is drawn in the film itself
 const ZALO_URL = "https://zalo.me/0769918685";
+const PHONE = "0769918685";
 const RING = 2 * Math.PI * 34;
 
 type Cut = "ngang" | "doc";
+/** Synchronous copy first: it also works in the browsers inside Zalo and Facebook, and before the new tab takes the focus. */
+async function copyText(text: string): Promise<boolean> {
+  const box = document.createElement("textarea");
+  box.value = text;
+  box.readOnly = true;
+  box.style.cssText = "position:fixed;top:0;left:0;opacity:0;font-size:16px";
+  document.body.appendChild(box);
+  box.focus({ preventScroll: true });
+  box.setSelectionRange(0, text.length);
+  let ok = false;
+  try {
+    ok = document.execCommand("copy");
+  } catch {
+    /* fall through to the async API */
+  }
+  box.remove();
+  if (ok) return true;
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 type Phase = "idle" | "counting" | "playing" | "paused" | "ended";
 
 const pickCut = (): Cut => (window.matchMedia("(orientation: portrait)").matches ? "doc" : "ngang");
@@ -52,6 +78,13 @@ export function HeroFilm() {
   // The cut that was loaded keeps its own frame, also when the phone is turned.
   const [cut, setCut] = useState<Cut | null>(null);
   const [outro, setOutro] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (!copied) return;
+    const id = window.setTimeout(() => setCopied(false), 5000);
+    return () => window.clearTimeout(id);
+  }, [copied]);
 
   // Values the listeners need without re-subscribing.
   const s = useRef({ phase: "idle" as Phase, autoPaused: false, dismissed: false, viewed: false, countAt: 0, countY: 0, watched: 0, last: 0, sent: 0, marks: 0 });
@@ -379,6 +412,29 @@ export function HeroFilm() {
             onClick={() => send("cta", { channel: "zalo" })}
             className={`absolute rounded-full ${doc ? "left-[8%] top-[82.5%] h-[9.5%] w-[84%]" : "left-[39.5%] top-[73%] h-[10.5%] w-[23%]"}`}
           />
+        )}
+
+        {/* The phone number drawn above that button: copies it and opens the same Zalo chat. */}
+        {card && (
+          <a
+            href={ZALO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={t("number")}
+            onClick={() => {
+              void copyText(PHONE).then(setCopied);
+              send("cta", { channel: "zalo", place: "number" });
+            }}
+            className={`absolute grid place-items-center rounded-2xl ${doc ? "left-[8%] top-[69%] h-[10%] w-[84%]" : "left-[39%] top-[61.5%] h-[11%] w-[33.5%]"}`}
+          >
+            <span role="status" className={copied ? "flex h-full w-full items-center justify-center gap-2 whitespace-nowrap rounded-2xl bg-ink text-base font-semibold text-white sm:text-lg" : "sr-only"}>
+              {copied && (
+                <>
+                  <Check className="h-4 w-4" aria-hidden /> {t("copied")}
+                </>
+              )}
+            </span>
+          </a>
         )}
 
         {started && !outro && (phase === "playing" || phase === "paused") && (
