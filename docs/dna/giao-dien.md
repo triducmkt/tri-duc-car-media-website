@@ -1,0 +1,19 @@
+# DNA: giao diện & chuyển động (U)
+
+| Mã | Quy tắc | Ngày |
+|---|---|---|
+| U1 | Tối giản không có nghĩa là sơ sài. Màn quan trọng phải có lớp: nền mesh, thẻ kính, ảnh nổi khỏi thẻ, bóng xanh mềm. | 26/12/2026 |
+| U2 | Khối tên có 3 tầng: **Tăng Trí Đức** (Playfair 700, lớn nhất) → **Founder & CEO** (Commissioner 600, xanh `#015CE0`) → **logo công ty**. Chức danh luôn nằm giữa tên riêng và tên công ty. | 26/12/2026 |
+| U3 | Màn liên hệ và kết phim luôn có logo công ty, tối thiểu theo luật V11. | 26/12/2026 |
+| U4 | Số điện thoại: rê chuột hoặc chạm là tự chép, báo "Đã chép số ✓". Không dùng nút "Chép số" riêng. | 26/12/2026 |
+| U5 | Phía sau dãy số có vầng xanh sáng dần rồi dịu, chu kỳ 2,8 giây, trễ 0,9 giây. Con số đứng yên và luôn đọc được. | 26/12/2026 |
+| U6 | Nút hành động chính (Chat Zalo): dải xanh trôi chậm 6 giây, một vệt sáng quét qua mỗi 3,6 giây. Mỗi màn chỉ một nút như vậy. | 26/12/2026 |
+| U7 | Ảnh anh Đức: đang mỉm cười, ưu tiên ảnh mặc vest. Không dùng khung hình đang nói dở. | 26/12/2026 |
+| U8 | Máy khách bật giảm chuyển động thì tắt hết nhịp lặp, vẫn đủ nội dung. | 26/12/2026 |
+| U9 | Chữ thân từ 16px, vùng bấm từ 44px, không tràn ngang ở 390px. | 08/11/2026 |
+
+## Ghi chú kỹ thuật
+
+- **Chép khi rê chuột:** Chrome cho chép khi trang đang được chọn. Safari và Firefox chỉ cho chép sau một lần bấm hoặc chạm; khi bị chặn, dòng dưới số đổi thành "Bấm vào số để chép".
+- **Chờ 0,25 giây** trước khi chép để lướt chuột ngang qua không ghi đè thứ khách đang chép dở.
+- **Bản mẫu:** `design/hero-trailer/zalo/index.html`.

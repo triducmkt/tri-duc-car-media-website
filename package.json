@@ -22,6 +22,8 @@
     "blog:import": "node --env-file=.env.local scripts/import-fanpage-posts.mjs",
     "colors:check": "node scripts/check-colors.mjs",
     "lockup:check": "node scripts/check-lockup-weight.mjs",
+    "dna": "node scripts/dna.mjs",
+    "dna:check": "node scripts/dna.mjs --check",
     "lockup:qc": "node scripts/lockup-qc.mjs"
   },
   "dependencies": {

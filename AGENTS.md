@@ -19,6 +19,8 @@ File `hq/00-INDEX.md` là HQ của riêng dự án này (liên kết trực ti�
 
 **Sau khi hoàn thành một phần việc đáng kể** (bất kể bạn là agent nào — Claude, Codex, Antigravity...): cập nhật mục "TRẠNG THÁI HIỆN TẠI" trong `hq/00-INDEX.md` ở trên + thêm 1 mục mới vào `hq/01-REQUIREMENTS-LOG.md` (cùng thư mục) — để agent tiếp theo tiếp tục ngay lập tức mà không mất ngữ cảnh.
 
+**🧬 DNA WEBSITE — MỤC LỤC MỌI YÊU CẦU ANH ĐỨC ĐÃ CHỐT (26/12/2026):** `docs/DNA-WEBSITE.md`. Mở trước khi làm web, video, ảnh, âm thanh; tra nhanh `npm run dna -- <từ khóa>`. Có yêu cầu mới thì thêm vào `docs/dna/`, rồi chạy `npm run dna:check`.
+
 **🔴 BỘ QUY TẮC CỐT LÕI THIẾT KẾ — ĐỌC ĐẦU TIÊN mỗi lần sửa / cải thiện website (anh Đức chốt 2026-11-08):** `docs/DESIGN-CORE-RULES.md`. Đọc hết rồi mới suy nghĩ, đánh giá và thực thi. Gồm quy tắc trọng lượng thị giác 2 giọng **chính 75% / phụ 25%** (đo bằng `npm run lockup:check`), màu, chữ, bố cục, lệnh kiểm trước khi commit.
 
 **Việc dang dở (đọc mỗi lần review / cải tiến website):** `docs/brand-backlog.md` — bảng checklist theo ưu tiên, chỉ là đề xuất tham khảo; làm xong việc nào thì tick ☑ + ghi ngày/commit. Chữ trên video, thumbnail, tiêu đề lớn: `docs/typography-lockup.md`.
