@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Bản mẫu màn Zalo</title>
+<meta name="claude:search" content="Bản mẫu động cho màn cuối của clip trailer: bộ đếm 30 ngày lăn thành số điện thoại, nằm trên thẻ kính sáng cạnh ảnh chân dung, có tin nhắn, nút mở chat Zalo, mã QR và nút chép số. Có nút phát lại và chế độ giảm chuyển động.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400..800&family=Playfair+Display:wght@600..700&display=swap">
+<style>
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+:root{color-scheme:light;--ink:#0b1220;--muted:#4b5568;--b5:#4285f4;--b6:#2f6fe0;--b8:#015ce0;
+ --sans:"Commissioner",system-ui,sans-serif;--serif:"Playfair Display",Georgia,serif;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 var(--sans);display:flex;flex-direction:column}
+/* nền .hero-mesh của trang chủ */
+.stage{position:relative;flex:1 0 auto;min-height:620px;display:grid;align-content:center;justify-items:center;gap:clamp(20px,4vh,36px);
+ padding:32px 16px;overflow:hidden;background:
+ radial-gradient(42% 55% at 12% 18%,#e6eeff,transparent 72%),radial-gradient(38% 50% at 88% 14%,#eee8ff,transparent 72%),
+ radial-gradient(40% 50% at 78% 88%,rgba(253,234,242,.95),transparent 72%),radial-gradient(35% 45% at 22% 92%,rgba(234,241,254,.9),transparent 72%),#fff}
+h1{margin:0;font:700 clamp(30px,4.6vw,54px)/1.18 var(--serif);text-align:center;text-wrap:balance}
+.card{position:relative;width:min(100%,940px);display:grid;grid-template-columns:230px minmax(0,1fr) auto;gap:32px;align-items:center;padding:24px;border-radius:32px}
+.glass{position:absolute;inset:0;border-radius:inherit;background:rgba(255,255,255,.68);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+ border:1px solid rgba(255,255,255,.9);box-shadow:0 2px 4px rgba(11,18,32,.04),0 30px 70px -18px rgba(1,92,224,.28)}
+/* viền xanh: một vệt sáng chạy đúng một vòng rồi để lại viền mảnh */
+.ring,.trace{position:absolute;inset:-1px;border-radius:33px;padding:2px;pointer-events:none;
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.ring{background:linear-gradient(135deg,var(--b5),var(--b8));opacity:.38}
+.trace{padding:3px;opacity:0;background:conic-gradient(from var(--a),transparent 0 70%,var(--b5) 88%,var(--b8) 97%,transparent)}
+.face{position:relative;margin:0}
+.face img{display:block;width:100%;aspect-ratio:5/6;object-fit:cover;object-position:50% 20%;border-radius:22px}
+.mid{position:relative;display:grid;gap:16px;justify-items:start}
+.who{margin:0;font-weight:600;color:var(--muted)}
+.who b{color:var(--ink);font-size:1.1em}
+.num{--s:clamp(34px,4.5vw,46px);display:flex;font:800 var(--s)/1.15 var(--sans);font-variant-numeric:tabular-nums;color:var(--ink);transform-origin:var(--ox,50%) 50%}
+.d{width:.68em;height:1.15em;overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+.d.gap{margin-left:.26em}
+.d i{display:block;font-style:normal;will-change:transform}
+.d b{display:block;height:1.15em;font-weight:inherit;text-align:center}
+.msg{margin:0;padding:12px 18px;border-radius:6px 20px 20px 20px;background:#eaf1fe;font-size:17px;line-height:1.5;max-width:30ch;transform-origin:0 0}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:99px;border:0;cursor:pointer;font:700 16px/1 var(--sans);text-decoration:none}
+.main{color:#fff;background:linear-gradient(135deg,var(--b6),var(--b8));box-shadow:0 10px 24px -8px rgba(1,92,224,.55);transition:transform .25s var(--ease),box-shadow .25s}
+.main:hover{transform:translateY(-2px);box-shadow:0 16px 30px -8px rgba(1,92,224,.6)}
+.soft{color:var(--ink);background:#fff;border:1px solid rgba(11,18,32,.12)}
+.soft:hover{border-color:var(--b5)}
+:focus-visible{outline:3px solid var(--b5);outline-offset:3px}
+.qr{position:relative;margin:0;text-align:center;font-size:14px;color:var(--muted)}
+.qr img{display:block;width:140px;height:140px;padding:8px;border-radius:18px;background:#fff;border:1px solid rgba(11,18,32,.08);margin-bottom:8px}
+.day{position:absolute;left:50%;top:50%;font:600 clamp(22px,3vw,32px)/1.2 var(--serif);opacity:0;pointer-events:none;white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* thanh điều khiển của bản mẫu, không thuộc thiết kế */
+.bar{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:center;padding:10px 16px;border-top:1px solid #e3e8f1;font-size:14px;color:var(--muted);background:#fff}
+.bar button{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid rgba(11,18,32,.16);background:#fff;color:var(--ink);font:600 14px var(--sans);cursor:pointer}
+.bar label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}.bar input{width:20px;height:20px;accent-color:var(--b8)}
+@media(max-width:899px){
+ .card{grid-template-columns:96px minmax(0,1fr);gap:16px 16px;padding:18px;max-width:440px;border-radius:28px}
+ .ring,.trace{border-radius:29px}
+ .face{grid-row:1}.face img{aspect-ratio:1;border-radius:20px}
+ .mid{display:contents}.who{align-self:center;position:relative;font-size:17px;line-height:1.4}
+ .num,.msg,.acts{grid-column:1/-1;position:relative}
+ .num{--s:min(11vw,49px);justify-content:center}
+ .msg{max-width:none}.acts .btn{width:100%}.acts{display:grid}
+ .qr,#copy{display:none}
+ .stage{min-height:600px}
+}
+/* các chặng: đứng yên = trạng thái cuối, script chỉ gắn .run khi được phép chuyển động */
+.run .glass,.run .ring,.run .face,.run .who,.run .msg,.run .btn,.run .qr,.run h1{opacity:0}
+.run .d{opacity:0}.run .d.c{opacity:1}
+.run.p2 .glass,.run.p2 .face,.run.p2 .who,.run.p2 h1{opacity:1;transition:opacity .7s .35s,transform .9s var(--ease) .35s}
+.run .face{transform:translateY(16px)}.run.p2 .face{transform:none}
+.run.p2 .d{opacity:1;transition:opacity .35s var(--dl)}
+.run.p2 .d i{transition:transform 1.25s cubic-bezier(.16,.84,.24,1) var(--dl)}
+.run.p2 .num{transform:none!important;transition:transform .9s var(--ease)}
+.run.p3 .trace{animation:lap 1.5s cubic-bezier(.5,0,.3,1) both}.run.p3 .ring{opacity:.38;transition:opacity .6s 1s}
+.run .msg{transform:scale(.86) translateY(8px)}
+.run.p4 .msg{opacity:1;transform:none;transition:opacity .25s,transform .55s cubic-bezier(.3,1.5,.5,1)}
+.run.p5 .btn,.run.p5 .qr{opacity:1;transition:opacity .5s,transform .25s var(--ease)}
+.run.p0 .day,.run.p1 .day{opacity:1}.run.p2 .day{opacity:0;transition:opacity .25s}
+@keyframes lap{0%{--a:20deg;opacity:0}12%,85%{opacity:1}100%{--a:380deg;opacity:0}}
+</style>
+</head>
+<body>
+<main class="stage" id="stage">
+ <h1>Chủ vắng, khách vẫn đông.</h1>
+ <section class="card" aria-label="Chat Zalo với Đức">
+  <div class="glass"></div><div class="ring"></div><div class="trace"></div>
+  <figure class="face"><img src="img/duc.jpg" alt="Anh Tăng Trí Đức đang cười"></figure>
+  <div class="mid">
+   <p class="who"><b>Tăng Trí Đức</b><br>Trí Đức Media</p>
+   <div class="num" id="num"><span class="sr">0769 918 685</span></div>
+   <p class="msg">Chào bạn, Đức đây. Tiệm mình đang kẹt ở đâu?</p>
+   <div class="acts">
+    <a class="btn main" href="https://zalo.me/0769918685" target="_blank" rel="noopener noreferrer">
+     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Chat Zalo với Đức</a>
+    <button class="btn soft" id="copy" type="button" aria-live="polite">Chép số</button>
+   </div>
+  </div>
+  <figure class="qr"><img src="img/qr.svg" alt="Mã QR mở Zalo 0769 918 685">Quét bằng điện thoại</figure>
+ </section>
+ <span class="day" id="d1" aria-hidden="true">Vắng</span><span class="day" id="d2" aria-hidden="true">ngày</span>
+</main>
+<div class="bar"><button id="replay" type="button">Phát lại</button><label for="calm"><input type="checkbox" id="calm">Giảm chuyển động</label><span>Thanh này chỉ có ở bản mẫu</span></div>
+<script>
+{
+const $=i=>document.getElementById(i),stage=$('stage'),num=$('num'),NUM='0769918685',H=1.15;
+const strip=Array.from({length:40},(_,i)=>`<b>${i%10}</b>`).join('');
+num.insertAdjacentHTML('beforeend',[...NUM].map((n,i)=>`<span class="d${i==4||i==7?' gap':''}${i==4||i==5?' c':''}" aria-hidden="true" style="--dl:${Math.round(Math.abs(i-4.5)*70)}ms"><i>${strip}</i></span>`).join(''));
+const cols=[...num.querySelectorAll('i')],put=(i,p)=>cols[i].style.transform=`translateY(${-p*H}em)`;
+let run=0;
+const final=()=>{stage.className='stage';num.style.transform='';[...NUM].forEach((n,i)=>put(i,20+ +n))};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function play(){
+ const id=++run,ok=()=>id===run;
+ if($('calm').checked){final();return}
+ stage.className='stage';num.style.transform='';
+ // đặt "30" to ở giữa sân khấu, dù thẻ nằm đâu
+ const s=stage.getBoundingClientRect(),n=num.getBoundingClientRect(),a=cols[4].parentNode.getBoundingClientRect(),b=cols[5].parentNode.getBoundingClientRect();
+ const cx=(a.left+b.right)/2,cy=n.top+n.height/2,k=Math.min(4.2,s.width*.5/(b.right-a.left));
+ num.style.setProperty('--ox',cx-n.left+'px');
+ num.style.transform=`translate(${s.left+s.width/2-cx}px,${s.top+s.height/2-cy}px) scale(${k})`;
+ const half=n.height*k/2;
+ $('d1').style.transform=`translate(-50%,calc(-100% - ${half}px))`;$('d2').style.transform=`translate(-50%,${half}px)`;
+ cols.forEach((c,i)=>put(i,(i*3)%10));
+ stage.className='stage run p0';
+ const T=1900,t0=performance.now();
+ await new Promise(done=>{const f=t=>{if(!ok())return done();
+  const p=Math.min(1,(t-t0)/T),v=1+29*(1-(1-p)**2.4),u=v%10,te=Math.floor(v/10+1e-9)+(u>9?u-9:0);
+  put(5,p<1?u:0);put(4,p<1?te:3);cols[4].parentNode.style.opacity=p<1?Math.min(1,Math.max(0,v-9)):'';
+  p<1?requestAnimationFrame(f):done()};requestAnimationFrame(f)});
+ if(!ok())return;stage.classList.add('p1');await wait(500);           // im hẳn nửa giây
+ if(!ok())return;stage.classList.add('p2');[...NUM].forEach((n,i)=>put(i,20+ +n));await wait(1500);
+ if(!ok())return;stage.classList.add('p3');await wait(900);
+ if(!ok())return;stage.classList.add('p4');await wait(500);
+ if(!ok())return;stage.classList.add('p5');await wait(900);
+ if(ok())final();
+}
+$('replay').onclick=play;$('calm').onchange=play;
+const copy=$('copy');copy.onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(NUM)}catch(e){
+  const t=document.createElement('textarea');t.value=NUM;document.body.append(t);t.select();ok=document.execCommand('copy');t.remove()}
+ copy.textContent=ok?'Đã chép':NUM;setTimeout(()=>copy.textContent='Chép số',1800)};
+$('calm').checked=matchMedia('(prefers-reduced-motion: reduce)').matches;
+final();
+Promise.race([document.fonts?document.fonts.ready:0,wait(1500)]).then(play);
+}
+</script>
+</body>
+</html>

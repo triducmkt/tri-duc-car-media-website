@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Bảng khung hình trailer 30 giây</title>
+<meta name="claude:search" content="Bảng khung hình sáu cảnh cho một trailer 30 giây, mỗi cảnh có khung ngang 16:9 và khung dọc 9:16, kèm lời đọc, nguồn clip và cách chuyển cảnh. Cuối trang có danh sách clip điện thoại rung và nhạc để chọn, kèm giấy phép. Còn gọi là storyboard.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400..800&family=Great+Vibes&family=Playfair+Display:wght@600..900&display=swap">
+<style>
+:root{color-scheme:light;--ink:#0b1220;--muted:#4b5568;--b5:#4285f4;--b6:#2f6fe0;--b8:#015ce0;--leaf:#17a85a;--line:#dde4f0;
+ --sans:"Commissioner",system-ui,sans-serif;--serif:"Playfair Display",Georgia,serif;--script:"Great Vibes",cursive}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
+.in{width:min(1240px,100% - 32px);margin-inline:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.2;margin:0;text-wrap:balance;font-variant-numeric:lining-nums}
+h1{font-size:clamp(32px,4.4vw,50px)}h2{font-size:clamp(26px,3vw,36px)}h3{font-size:22px}
+p{margin:0}a{color:var(--b8)}
+header{padding:40px 0 28px}header p{max-width:66ch;margin-top:12px;color:var(--muted)}
+.go{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;margin-top:20px;border-radius:99px;background:linear-gradient(135deg,var(--b6),var(--b8));color:#fff;font-weight:700;text-decoration:none}
+:focus-visible{outline:3px solid var(--b5);outline-offset:3px}
+/* thanh 30 giây */
+.time{display:flex;gap:3px;margin-top:28px}
+.time a{flex:var(--n) 1 0;display:block;padding:10px 0 0;border-top:8px solid var(--b5);color:var(--ink);text-decoration:none;font-size:14px;line-height:1.35}
+.time a:nth-child(even){border-color:var(--ink)}.time a:hover{color:var(--b8)}
+.time b{display:block;font-variant-numeric:tabular-nums}
+/* cảnh */
+.scene{padding:36px 0;border-top:1px solid var(--line)}
+.top{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;margin-bottom:16px}
+.top span{color:var(--muted);font-variant-numeric:tabular-nums}
+.pair{display:grid;grid-template-columns:minmax(0,256fr) minmax(0,81fr);gap:20px}
+.notes{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:12px 32px;margin:16px 0 0}
+.notes dt{font-weight:700;font-size:14px;color:var(--b8)}.notes dd{margin:2px 0 0}
+.say{font:600 19px/1.5 var(--serif)}
+.wait{margin-top:14px;padding:10px 16px;border-radius:12px;background:#eaf1fe;font-size:15px}
+.wait b{color:var(--b8)}
+/* khung hình: mọi kích thước theo % bề ngang khung */
+.f{position:relative;container-type:inline-size;overflow:hidden;border-radius:14px;border:1px solid var(--line);background:
+ radial-gradient(42% 55% at 12% 18%,#e6eeff,transparent 72%),radial-gradient(38% 50% at 88% 14%,#eee8ff,transparent 72%),radial-gradient(40% 50% at 78% 88%,#fdeaf2,transparent 72%),radial-gradient(35% 45% at 22% 92%,#eaf1fe,transparent 72%),#fff}
+.h{aspect-ratio:16/9}.v{aspect-ratio:9/16}
+.f>*{position:absolute}
+.t{font-family:var(--serif);font-weight:700;line-height:1.2;text-wrap:balance}
+.h .t{font-size:5.6cqw}.v .t{font-size:10.4cqw;text-align:center}
+.s{font-weight:600;color:var(--muted);line-height:1.35}.h .s{font-size:1.9cqw}.v .s{font-size:4.4cqw;text-align:center}
+.pic{background:#fff;box-shadow:0 .2cqw .4cqw rgba(11,18,32,.06),0 2cqw 5cqw -1cqw rgba(11,18,32,.22);margin:0}
+.h .pic{padding:.6cqw;border-radius:2.4cqw}.v .pic{padding:1.4cqw;border-radius:6cqw}
+.pic img{display:block;width:100%;height:100%;object-fit:cover}.h .pic img{border-radius:1.9cqw}.v .pic img{border-radius:4.8cqw}
+.bub{background:#fff;font-weight:600;line-height:1.3;box-shadow:0 1cqw 3cqw -.6cqw rgba(11,18,32,.25);white-space:nowrap}
+.h .bub{font-size:1.75cqw;padding:1cqw 1.6cqw;border-radius:.6cqw 1.8cqw 1.8cqw 1.8cqw}
+.v .bub{font-size:4.3cqw;padding:2.4cqw 3.8cqw;border-radius:1.4cqw 4.4cqw 4.4cqw 4.4cqw}
+.ph{background:#0b1220;border-radius:14%/7%;box-shadow:0 3cqw 6cqw -1.5cqw rgba(11,18,32,.5)}
+.ph::before{content:"";position:absolute;inset:3.5%  5% 3.5% 5%;border-radius:10%/5%;background:linear-gradient(160deg,var(--b5),var(--b8))}
+.ph u{position:absolute;left:0;right:0;top:14%;text-align:center;color:#fff;text-decoration:none;font-weight:700;line-height:1.25}
+.h .ph u{font-size:3.4cqw}.v .ph u{font-size:8.4cqw}.ph u small{display:block;font-weight:600;font-size:.42em}
+.wave{border:solid var(--b5);border-width:0 0 0 .35cqw;border-radius:50%;opacity:.7}
+.v .wave{border-left-width:.8cqw}
+.col{background:#fff;box-shadow:0 1.6cqw 4cqw -1.2cqw rgba(11,18,32,.24);line-height:1.35}
+.h .col{border-radius:1.8cqw;padding:1.6cqw 1.8cqw;font-size:1.65cqw}.v .col{border-radius:4.4cqw;padding:3cqw 4.6cqw;font-size:4cqw}
+.v .col{display:flex;justify-content:space-between;align-items:baseline}.col b{display:block;color:var(--b8);font-size:1.45em}
+.big{font-weight:800;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.ok{color:#0f7a40}
+.lk{line-height:1.18;color:var(--ink);text-align:center}
+.lk i{display:block;font:400 .9285em/1.25 var(--script);font-variant-ligatures:none;font-feature-settings:"liga" 0,"clig" 0,"calt" 0;margin-bottom:.02em}
+.lk b{display:block;font:900 1em/1.18 var(--serif);letter-spacing:.03em;white-space:nowrap}
+.zl{background:rgba(255,255,255,.75);border:.2cqw solid #a9c6fb;box-shadow:0 3cqw 8cqw -2cqw rgba(1,92,224,.35)}
+.zl>*{position:absolute}.zl img{object-fit:cover}
+.pill{background:linear-gradient(135deg,var(--b6),var(--b8));color:#fff;font-weight:700;border-radius:99px;white-space:nowrap;line-height:1.2}
+/* lựa chọn */
+.pick{padding:44px 0;background:#f5f7fb;border-top:1px solid var(--line)}
+.pick .in{display:grid;gap:36px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px}
+ol{list-style:none;margin:14px 0 0;padding:0}
+li{padding:16px 0;border-top:1px solid var(--line)}
+li h3{font:700 18px/1.4 var(--sans)}li p{margin-top:4px}.lic{font-size:15px;color:var(--muted);margin-top:12px}
+.tag{display:inline-block;margin-left:8px;padding:1px 10px;border-radius:99px;background:var(--b8);color:#fff;font-size:13px;font-weight:700;vertical-align:2px}
+@media(max-width:760px){
+ .pair{grid-template-columns:minmax(0,1fr)}.v{width:min(72%,300px);justify-self:center}
+ .notes,.two{grid-template-columns:minmax(0,1fr)}
+ .time a{font-size:13px}.time a span{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="in">
+ <h1>30 ngày vắng chủ</h1>
+ <p>Bảng khung hình của trailer 30 giây, sáu cảnh, có khung ngang cho máy tính và khung dọc cho điện thoại. Đây là ảnh tĩnh để duyệt hình và chữ, chưa phải clip. Lời đọc và con số còn chờ anh Đức duyệt.</p>
+ <a class="go" href="https://claude.ai/artifact/UnxFA8MjLFFFb1wn9926Fy">Xem bản mẫu động màn Zalo</a>
+ <nav class="time" id="time" aria-label="Sáu cảnh theo giây"></nav>
+</header>
+<main id="scenes"></main>
+<section class="pick" id="chon"><div class="in">
+ <div><h2>Cần anh Đức chọn</h2><p>Chưa tải clip hay bài nhạc nào. Anh chọn xong em mới tải và lưu lại giấy phép.</p></div>
+ <div class="two">
+  <div><h3>Clip điện thoại rung (cảnh 1)</h3>
+   <ol id="clips"></ol>
+   <p class="lic">Cả ba theo <a href="https://www.pexels.com/license/" target="_blank" rel="noopener">giấy phép Pexels</a>: dùng miễn phí cho web và quảng cáo, được chỉnh sửa, không buộc ghi nguồn. Không được ngụ ý người trong hình giới thiệu dịch vụ của mình.</p></div>
+  <div><h3>Nhạc nền sôi động</h3>
+   <ol id="songs"></ol>
+   <p class="lic">Cả ba theo <a href="https://mixkit.co/license/#musicFree" target="_blank" rel="noopener">giấy phép nhạc miễn phí của Mixkit</a>: dùng được cho dự án thương mại, web, mạng xã hội và quảng cáo online. Không dùng cho tivi, radio, đĩa hay game. Nhịp do máy đo từ file nghe thử, em chưa nghe được bằng tai, nên anh nghe rồi chọn.</p></div>
+ </div>
+ <div><h2>Bốn điểm chờ anh xác nhận</h2>
+  <ol>
+   <li><h3>Lời đọc</h3><p>Anh duyệt hoặc sửa câu chữ ở từng cảnh phía trên.</p></li>
+   <li><h3>Giọng anh Đức</h3><p>Thu bằng điện thoại trong phòng kín, cách miệng một gang tay, đọc ba lượt.</p></li>
+   <li><h3>Người phụ nữ ở cảnh 2</h3><p>Có đúng là chị chủ tiệm Khang Vũ không, và chị có đồng ý lên trang chủ không? Đoạn chọn chỉ thấy lưng và tóc, không thấy mặt.</p></li>
+   <li><h3>Con số AP Car Care</h3><p>Ghi "60%" hay "hơn 60%"? Bài dự án ghi quanh 60% (tháng 8/2026), trang chủ đang ghi hơn 60%. Bảng này tạm ghi 60%.</p></li>
+  </ol></div>
+</div></section>
+<script>
+{
+const box=(l,t,w,h,x='')=>`style="left:${l}%;top:${t}%;${w?`width:${w}%;`:''}${h?`height:${h}%;`:''}${x}"`;
+const pic=(n,a,...b)=>`<figure class="pic" ${box(...b)}><img src="img/${n}.jpg" alt="${a}"></figure>`;
+const t=(x,...b)=>`<p class="t" ${box(...b)}>${x}</p>`,s=(x,...b)=>`<p class="s" ${box(...b)}>${x}</p>`,bub=(x,...b)=>`<p class="bub" ${box(...b)}>${x}</p>`;
+const col=(a,b,...c)=>`<p class="col" ${box(...c)}><b>${a}</b>${b}</p>`;
+const lk=(z,...b)=>`<p class="lk" ${box(...b,0,`font-size:${z}cqw`)}><i>chủ vắng,</i><b>KHÁCH VẪN</b><b>ĐÔNG.</b></p>`;
+const ok='<span class="ok">✓ Đã xử lý</span>';
+const S=[
+{a:0,b:4,n:'Điện thoại rung',say:'Vắng bạn một ngày, tiệm còn chạy không?',
+ src:'Clip Pexels anh chọn ở cuối trang. Điện thoại trong khung này là hình vẽ tạm để giữ chỗ.',
+ next:'Mở bằng tiếng rung 1,5 giây, ba tin nhắn bật lên theo nhịp rung. Cắt thẳng khi nhạc vào nhịp mạnh ở giây 4.',
+ h:t('Vắng bạn,<br>tiệm còn chạy?',7,34,46)+`<span class="wave" ${box(57.5,30,3,40)}></span><span class="wave" ${box(55,24,4,52)}></span><div class="ph" ${box(63,9,22,82,'transform:rotate(7deg)')}><u>21:47<small>Cuộc gọi đến</small></u></div>`+bub('Sếp ơi, khách hỏi giảm giá',60,41)+bub('Sếp ơi, hết hàng rồi',68,55)+bub('Sếp ơi, khách đợi lâu quá',61,69),
+ v:t('Vắng bạn,<br>tiệm còn chạy?',4,12,92)+`<span class="wave" ${box(13,42,6,22)}></span><span class="wave" ${box(7,39,8,28)}></span><div class="ph" ${box(27,30,46,51,'transform:rotate(6deg)')}><u>21:47<small>Cuộc gọi đến</small></u></div>`+bub('Sếp ơi, khách hỏi giảm giá',10,49)+bub('Sếp ơi, hết hàng rồi',36,58)+bub('Sếp ơi, khách đợi lâu quá',14,67)},
+{a:4,b:9,n:'Vào tận tiệm',say:'Tôi là Đức. Tôi bắt đầu từ chính tiệm của bạn.',
+ src:'Anh Đức đi tới AP Tân Phú: 20250912_152244, giây 6 đến 9. Tư vấn tại Khang Vũ: IMG_7839, giây 0 đến 2,5.',
+ next:'Hai thẻ ảnh trượt vào lần lượt. Sang cảnh 3, hai thẻ dạt sang bên nhường chỗ cho bàn làm việc.',
+ wait:'chị trong ảnh là ai và có đồng ý không.',
+ h:t('Bắt đầu từ chính tiệm của bạn',7,30,38)+s('Tăng Trí Đức',7,68,30)+pic('ap-vao','Anh Đức đi bộ tới tiệm AP Car Care',48,15,22.5,62,'transform:rotate(-3deg)')+pic('tu-van','Anh Đức đứng tư vấn một chị đang ngồi',70,20,24,66,'transform:rotate(2deg)'),
+ v:t('Bắt đầu từ chính tiệm của bạn',6,10,88)+pic('ap-vao','Anh Đức đi bộ tới tiệm AP Car Care',5,29,48,34,'transform:rotate(-3deg)')+pic('tu-van','Anh Đức đứng tư vấn một chị đang ngồi',38,42,56,40,'transform:rotate(2deg)')},
+{a:9,b:17,n:'Dựng ba phần việc',say:'Marketing kéo khách tới. Sales chốt khách. Chăm sóc để khách quay lại. Có quy trình, có người làm.',
+ src:'Bàn làm việc của đội: 20250912_141814, phút 6:40 (clip khung ngang).',
+ next:'Mỗi câu đọc hiện một thẻ, tin nhắn ở cảnh 1 bay vào đúng thẻ. Cuối cảnh ba thẻ gộp thành con số 1.',
+ h:t('Có quy trình, có người làm',50,17,45,0,'font-size:4.4cqw')+pic('lam-viec','Anh Đức và đồng nghiệp trao đổi ở bàn làm việc',5,14,41,58)+col('Marketing','Kéo khách tới',50,52,14.5)+col('Sales','Chốt khách',65.5,52,13)+col('CSKH','Khách quay lại',79.5,52,15),
+ v:t('Có quy trình,<br>có người làm',4,9,92)+pic('lam-viec','Anh Đức và đồng nghiệp trao đổi ở bàn làm việc',6,25.5,88,31)+col('Marketing','Kéo khách tới',6,59,88)+col('Sales','Chốt khách',6,67.5,88)+col('CSKH','Khách quay lại',6,76,88)},
+{a:17,b:21,n:'Ngày 1 đến ngày 30',say:'Để bạn vắng ba mươi ngày, việc vẫn chạy.',
+ src:'Dựng bằng đồ họa, không cần clip.',
+ next:'Bộ đếm chạy 1 đến 30, từng tin nhắn đổi thành "Đã xử lý". Nhạc rút gần hết, dừng ở 30 và im nửa giây.',
+ h:`<p class="big" ${box(9,24,0,0,'font-size:27cqw')}>30</p>`+t('Vắng',10,10,30,0,'font-size:4.4cqw')+t('ngày',10,75,30,0,'font-size:4.4cqw')+bub(`Khách hỏi giảm giá &nbsp;${ok}`,54,26)+bub(`Hết hàng &nbsp;${ok}`,54,43)+bub(`Khách đợi lâu &nbsp;${ok}`,54,60),
+ v:t('Vắng',4,12,92)+`<p class="big" ${box(4,20,92,0,'font-size:46cqw;text-align:center')}>30</p>`+t('ngày',4,48,92)+bub(`Khách hỏi giảm giá &nbsp;${ok}`,16,59)+bub(`Hết hàng &nbsp;${ok}`,16,67)+bub(`Khách đợi lâu &nbsp;${ok}`,16,75)},
+{a:21,b:26,n:'Bằng chứng AP Car Care',say:'Như AP Car Care: sáu mươi phần trăm doanh thu từ khách quay lại.',
+ src:'Mặt tiền AP Tân Phú: 20250912_152431, giây 1 đến 3,5. Có bốn xe trong khoang và thợ đang làm, nên không cần quay thêm. Biển số đã làm mờ.',
+ next:'Số 60% đếm lên trong một giây. Cuối cảnh thẻ ảnh thu nhỏ, nhạc mở lại.',
+ wait:'ghi 60% hay hơn 60%.',
+ h:pic('ap-mat-tien','Mặt tiền AP Car Care Tân Phú, xe kín khoang',5,9,43,82)+`<p class="big" ${box(53,20,0,0,'font-size:17cqw;color:var(--leaf)')}>60%</p>`+t('doanh thu từ khách quay lại',53,53,42,0,'font-size:3.9cqw')+s('AP Car Care, 8/2026',53,77,40),
+ v:pic('ap-mat-tien','Mặt tiền AP Car Care Tân Phú, xe kín khoang',6,8,88,42)+`<p class="big" ${box(4,53,92,0,'font-size:27cqw;color:var(--leaf);text-align:center')}>60%</p>`+t('doanh thu từ khách quay lại',8,69,84,0,'font-size:7.4cqw')+s('AP Car Care, 8/2026',6,79.5,88)},
+{a:26,b:27.5,n:'Anh Đức nhìn vào máy',say:'Chủ vắng, khách vẫn đông.',
+ src:'IMG_1575 (buổi 29/8), giây 11 đến 12,5. Lúc này anh đang nói câu khác, nên chỉ dùng ngắn để không lộ lệch khẩu hình.',
+ next:'Ảnh anh Đức thu vào thành chân dung trên thẻ Zalo, số 30 hiện lại một nhịp.',
+ h:lk(5.6,5,24,44)+pic('duc','Anh Đức cười, nhìn vào máy quay',55,8,37,84),
+ v:pic('duc','Anh Đức cười, nhìn vào máy quay',9,7,82,53)+lk(11,4,62,92)},
+{a:27.5,b:30,n:'Màn Zalo',say:'Nhắn Zalo cho Đức.',
+ src:'Dựng bằng đồ họa, chân dung lấy từ IMG_1575.',
+ next:'Số 30 lăn thành số điện thoại. Trên web, thẻ là nút thật nằm trên video. Bản đăng Facebook, YouTube nên giữ thêm 2 giây để khách kịp quét mã.',
+ h:t('Chủ vắng, khách vẫn đông.',5,9,90,0,'font-size:4.2cqw;text-align:center')+`<div class="zl" ${box(9,27,82,58,'border-radius:3cqw')}><img src="img/duc-the.jpg" alt="Chân dung anh Đức" ${box(2.5,6,23,88,'border-radius:2cqw')}><p class="big" ${box(29,11,0,0,'font-size:4.4cqw;white-space:nowrap')}>0769 918 685</p><p ${box(29,33,45,0,'font-size:1.75cqw;line-height:1.45;background:#eaf1fe;padding:1cqw 1.5cqw;border-radius:.6cqw 1.8cqw 1.8cqw 1.8cqw')}>Chào bạn, Đức đây. Tiệm mình đang kẹt ở đâu?</p><span class="pill" ${box(29,71,0,0,'font-size:1.8cqw;padding:1.1cqw 2.2cqw')}>Chat Zalo với Đức</span><img src="img/qr.svg" alt="Mã QR Zalo" ${box(79,24,18,0,'background:#fff;padding:.6cqw;border-radius:1.4cqw')}></div>`,
+ v:t('Chủ vắng,<br>khách vẫn đông.',4,10,92)+`<div class="zl" ${box(6,27,88,54,'border-radius:8cqw')}><img src="img/duc-the.jpg" alt="Chân dung anh Đức" ${box(6,5,30,27,'border-radius:5cqw')}><img src="img/qr.svg" alt="Mã QR Zalo" ${box(50,5,43,0,'background:#fff;padding:1.4cqw;border-radius:4cqw')}><p class="big" ${box(0,46,100,0,'font-size:12cqw;white-space:nowrap;text-align:center')}>0769 918 685</p><p ${box(6,60,88,0,'font-size:4.2cqw;line-height:1.4;background:#eaf1fe;padding:2.4cqw 3.6cqw;border-radius:1.4cqw 4.4cqw 4.4cqw 4.4cqw')}>Chào bạn, Đức đây. Tiệm mình đang kẹt ở đâu?</p><span class="pill" ${box(6,82,88,0,'font-size:4.8cqw;padding:3.2cqw;text-align:center')}>Chat Zalo với Đức</span></div>`}
+];
+const q=x=>String(x).replace('.',','),name=i=>i<5?`Cảnh ${i+1}`:i==5?'Cảnh 6a':'Cảnh 6b';
+const T=[...S.slice(0,5),{...S[5],b:30,n:'Anh Đức và Zalo'}];
+document.getElementById('time').innerHTML=T.map((c,i)=>`<a href="#canh-${i+1}" style="--n:${c.b-c.a}" aria-label="Cảnh ${i+1}: ${c.n}"><b>${c.a} giây</b><span>${c.n}</span></a>`).join('');
+document.getElementById('scenes').innerHTML=S.map((c,i)=>`<section class="scene" id="canh-${i<6?i+1:'6b'}"><div class="in"><div class="top"><h2>${name(i)}. ${c.n}</h2><span>giây ${q(c.a)} đến ${q(c.b)}</span></div>
+<div class="pair"><div class="f h">${c.h}</div><div class="f v">${c.v}</div></div>
+<dl class="notes"><div><dt>Lời đọc</dt><dd class="say">${c.say}</dd></div><div><dt>Nguồn hình</dt><dd>${c.src}</dd></div><div><dt>Chuyển động</dt><dd>${c.next}</dd></div></dl>${c.wait?`<p class="wait"><b>Chờ anh xác nhận:</b> ${c.wait}</p>`:''}</div></section>`).join('');
+const li=a=>a.map(([n,u,d,r])=>`<li><h3><a href="${u}" target="_blank" rel="noopener">${n}</a>${r?'<span class="tag">Em đề xuất</span>':''}</h3><p>${d}</p></li>`).join('');
+document.getElementById('clips').innerHTML=li([
+['Điện thoại sáng màn hình trên bàn gỗ','https://www.pexels.com/video/close-up-footage-of-a-cellphone-ringing-8060563/','Quay từ trên xuống, màn hình sáng cuộc gọi, 4K, 6 giây, của Ron Lach. Còn nhiều chỗ trống để đặt tin nhắn. Trên bàn có đồ ăn sáng, khi dựng sẽ cắt bớt.',1],
+['Điện thoại rung cạnh ly cà phê','https://www.pexels.com/video/close-up-footage-of-a-cellphone-ringing-8060389/','Quay ngang mặt bàn, hậu cảnh mờ, 4K, 18 giây, của Ron Lach. Hình đẹp nhất nhưng màn hình khó thấy, phía sau thoáng có người.'],
+['Thông báo hiện trên điện thoại','https://www.pexels.com/video/notification-on-a-phone-7821643/','Màn hình tối rồi sáng lên, Full HD, 7 giây, của RDNE Stock project. Dưới máy có phong bì tiếng Anh, phải che hoặc cắt.']]);
+document.getElementById('songs').innerHTML=li([
+['House Vibes, Alejandro Magaña','https://assets.mixkit.co/music/129/129.mp3','House, khoảng 120 BPM, dài 1:54. 16 giây đầu nhỏ rồi bật mạnh, cắt vào từ giây 12 thì điểm bật rơi đúng giây 4 của trailer. <a href="https://mixkit.co/free-stock-music/house/" target="_blank" rel="noopener">Trang nguồn</a>',1],
+['Loner, Arulo','https://assets.mixkit.co/music/199/199.mp3','EDM mạnh, khoảng 118 BPM, dài 1:45. Cũng bật lên ở giây 16 nhưng nhẹ hơn. <a href="https://mixkit.co/free-stock-music/house/" target="_blank" rel="noopener">Trang nguồn</a>'],
+['Sounds Good, Michael Ramir C.','https://assets.mixkit.co/music/1077/1077.mp3','Funk rock, khoảng 120 BPM, dài 1:36. Có đoạn lắng ở giây 16 đến 24, hợp với cảnh ngày 30. <a href="https://mixkit.co/free-stock-music/mood/energetic/" target="_blank" rel="noopener">Trang nguồn</a>']]);
+}
+</script>
+</body>
+</html>
