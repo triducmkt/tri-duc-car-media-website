@@ -106,13 +106,13 @@ li h3{font:700 18px/1.4 var(--sans)}li p{margin-top:4px}.lic{font-size:15px;colo
 <body>
 <header class="in">
  <h1>30 ngày vắng chủ</h1>
- <p>Bản nháp chuyển động có giọng anh Đức và nhạc, để duyệt nhịp. Hình đang ở cỡ nhỏ, bản cuối sẽ nét gấp đôi.</p>
+ <p>Bản cuối Full HD, có giọng anh Đức và nhạc. Dài 30 giây.</p>
  <a class="go" href="https://claude.ai/artifact/UnxFA8MjLFFFb1wn9926Fy">Xem bản mẫu động màn Zalo</a>
  <nav class="time" id="time" aria-label="Sáu cảnh theo giây"></nav>
 </header>
 <section class="film in" id="phim">
- <figure class="fh"><video controls playsinline preload="metadata" poster="video/bia-ngang.jpg" src="video/nhap-ngang.mp4" width="960" height="540"></video><figcaption>Bản ngang, cho máy tính</figcaption></figure>
- <figure class="fv"><video controls playsinline preload="metadata" poster="video/bia-doc.jpg" src="video/nhap-doc.mp4" width="540" height="960"></video><figcaption>Bản dọc, cho điện thoại</figcaption></figure>
+ <figure class="fh"><video controls playsinline preload="metadata" poster="video/bia-ngang.jpg" src="video/trailer-ngang.mp4" width="1920" height="1080"></video><figcaption>Bản ngang, cho máy tính</figcaption></figure>
+ <figure class="fv"><video controls playsinline preload="metadata" poster="video/bia-doc.jpg" src="video/trailer-doc.mp4" width="1080" height="1920"></video><figcaption>Bản dọc, cho điện thoại</figcaption></figure>
 </section>
 <main id="scenes"></main>
 <section class="pick" id="giong"><div class="in">
@@ -180,7 +180,7 @@ document.getElementById('scenes').innerHTML=S.map((c,i)=>`<section class="scene"
 <dl class="notes"><div><dt>Lời đọc</dt><dd class="say">${c.say}</dd></div><div><dt>Nguồn hình</dt><dd>${c.src}</dd></div><div><dt>Chuyển động</dt><dd>${c.next}</dd></div></dl>${c.more?`<div class="shots">${c.more}</div>`:''}${c.wait?`<p class="wait"><b>Chờ anh xác nhận:</b> ${c.wait}</p>`:''}</div></section>`).join('');
 document.querySelectorAll('.ba input').forEach(e=>e.oninput=()=>e.parentNode.style.setProperty('--x',e.value+'%'));
 document.getElementById('takes').innerHTML=[
-['Vắng bạn một ngày, tiệm còn chạy không?',1,'Rõ chữ nhất trong ba lượt'],
+['Vắng bạn một ngày, tiệm còn chạy không?',3,'Anh Đức chọn, giọng lên xuống nhiều nhất'],
 ['Tôi là Đức. Tôi bắt đầu từ chính tiệm của bạn.',3,'Chắc, dứt khoát, ngữ điệu rộng nhất'],
 ['Marketing kéo khách tới.',2,'To và rõ, đủ chữ "Marketing"'],
 ['Sales chốt khách.',1,'Chữ "chốt" rõ nhất trong ba lượt'],

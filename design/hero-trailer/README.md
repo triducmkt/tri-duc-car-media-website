@@ -40,4 +40,4 @@ Chạy trong thư mục làm việc ở trên, bằng Python của Cinetic (`D:\
 
 ## Chờ anh Đức
 
-Xem bản nháp, chốt nhịp. Sau đó render bản cuối trên ROG rồi mới bàn việc gắn lên trang chủ.
+Bản cuối 1080p đã render trên Vivo (26/12/2026, anh Đức cho ngoại lệ, không qua ROG). File ở `D:/My Agents/Tools/video-studio/outputs/hero-trailer/`. Chờ anh Đức xem và quyết định việc gắn lên trang chủ.
