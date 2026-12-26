@@ -27,6 +27,8 @@ export function cellOf(pageX: number, pageY: number) {
 /** Custom DOM event components dispatch to log business events (form submits,
  *  survey answers…). The tracker listens for it; nothing happens without consent. */
 export const TRACK_EVENT = "td:track";
+/** Fired once the engine records (consent given): components re-announce what is on screen now. */
+export const TRACK_READY_EVENT = "td:track-ready";
 
 export function trackEvent(type: string, props: Record<string, string | number | boolean> = {}) {
   if (typeof window === "undefined") return;

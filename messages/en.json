@@ -397,6 +397,18 @@
     "errTitle": "Couldn't send",
     "errBody": "Please call 076.991.8685 or try again in a few minutes."
   },
+  "heroFilm": {
+    "label": "30-second film in Vietnamese: 30 days without the owner",
+    "soon": "30-second film starts soon",
+    "playNow": "Watch now with sound",
+    "play": "Watch the 30-second film",
+    "soundOn": "Sound on",
+    "soundOff": "Mute",
+    "pause": "Pause",
+    "resume": "Resume",
+    "replay": "Watch again",
+    "zalo": "Chat with Đức on Zalo"
+  },
   "reel": {
     "eyebrow": "A working session with Trí Đức",
     "heading": "No quotes sent from afar. We come to your shop.",

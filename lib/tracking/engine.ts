@@ -143,7 +143,11 @@ export class TrackerEngine {
     on("pageshow", (e) => {
       if (e.persisted) this.startPage(this.path); // restored from back/forward cache
     });
-    on(TRACK_EVENT as keyof WindowEventMap, ((e: CustomEvent) => this.push({ type: e.detail.type, ...e.detail.props })) as never);
+    on(TRACK_EVENT as keyof WindowEventMap, ((e: CustomEvent) => {
+      // Someone watching the hero film does not move the mouse, but is not idle.
+      if (e.detail.type === "hero_film_progress") this.touch();
+      this.push({ type: e.detail.type, ...e.detail.props });
+    }) as never);
     const onVis = () => {
       this.push({ type: "visibility", state: document.visibilityState });
       if (document.visibilityState === "hidden") this.flush(true);

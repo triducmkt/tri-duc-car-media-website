@@ -476,3 +476,19 @@ body {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: none; }
 }
+
+/* Hero film (components/home/HeroFilm.tsx): 3-second countdown ring. */
+.film-ring {
+  animation: film-ring 3s linear both;
+}
+@keyframes film-ring {
+  from { stroke-dashoffset: var(--ring); }
+  to { stroke-dashoffset: 0; }
+}
+.film-count {
+  animation: film-count 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes film-count {
+  from { opacity: 0; transform: scale(1.5); }
+  to { opacity: 1; transform: none; }
+}

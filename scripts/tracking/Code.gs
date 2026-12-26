@@ -45,8 +45,23 @@ function doPost(e) {
   return json({ ok: false, error: 'unknown_action' });
 }
 
+/** Health check: is data still arriving? Counts and times only, never visitor data. */
 function doGet() {
-  return json({ ok: true, service: 'triduccar.media tracking' });
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sh = ss.getSheetByName('Events'), last = sh ? sh.getLastRow() : 0, n = Math.min(500, last - 1);
+  var types = {}, lastAt = '', lastFilmAt = '';
+  if (n > 0) {
+    sh.getRange(last - n + 1, 1, n, 9).getValues().forEach(function (r) {
+      var at = r[0] instanceof Date ? vnTime_(r[0].getTime()) : String(r[0]);
+      if (at > lastAt) lastAt = at;
+      if (String(r[8]).indexOf('hero_film_') === 0) {
+        types[r[8]] = (types[r[8]] || 0) + 1;
+        if (at > lastFilmAt) lastFilmAt = at;
+      }
+    });
+  }
+  return json({ ok: true, service: 'triduccar.media tracking', eventRows: Math.max(0, last - 1), lastEventAt: lastAt,
+    heroFilmLast500: types, lastHeroFilmAt: lastFilmAt, heroFilmReport: !!ss.getSheetByName('R_HeroFilm') });
 }
 
 function onOpen() {
@@ -245,6 +260,7 @@ function rebuildReports() {
     }).sort(function (a, b) { return b[1] - a[1]; }));
 
   buildFunnel_(ss, pv, ev);
+  buildHeroFilm_(ss, ev);
 
   // R_Sensors — every 1 cm sensor aggregated.
   var agg = sensorAgg_(se);
@@ -283,6 +299,41 @@ function sensorAgg_(se) {
 }
 
 // ───────────────────────── organic funnel (R_Funnel, R_Leads) ─────────────────────────
+
+/**
+ * R_HeroFilm — funnel of the home hero film (hero_film_* events, components/home/HeroFilm.tsx).
+ * One row per day × layout; every column counts page views, so % compare directly.
+ */
+function buildHeroFilm_(ss, ev) {
+  var views = {};
+  ev.forEach(function (r) {
+    if (String(r[8]).indexOf('hero_film_') !== 0) return;
+    var step = String(r[8]).slice(10), d = r[18] ? safeJson_(r[18]) : {}, k = r[4];
+    var day = r[0] instanceof Date ? Utilities.formatDate(r[0], TZ, 'yyyy-MM-dd') : String(r[0]).slice(0, 10);
+    var v = views[k] || (views[k] = { day: day, layout: r[7], steps: {}, max: 0, watched: 0 });
+    v.steps[step] = 1;
+    if (step === 'progress') v.max = Math.max(v.max, Number(r[17]) || 0);
+    if (step === 'watch') v.watched = Math.max(v.watched, Number(d.watched) || 0);
+    if (step === 'play' && d.how === 'now') v.steps.now = 1;
+    if (d.sound === true || (step === 'sound' && d.on === true)) v.steps.heard = 1;
+  });
+  var rows = {};
+  Object.keys(views).forEach(function (k) {
+    var v = views[k], id = v.day + '|' + v.layout;
+    var a = rows[id] || (rows[id] = [v.day, v.layout, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
+    var on = function (i, yes) { if (yes) a[i]++; };
+    on(2, v.steps.view); on(3, v.steps.countdown); on(4, v.steps.skip); on(5, v.steps.play); on(6, v.steps.now);
+    on(7, v.max >= 25); on(8, v.max >= 50); on(9, v.max >= 75); on(10, v.max >= 100);
+    on(11, v.steps.heard); on(12, v.steps.cta); on(13, v.steps.error); a[14] += v.watched;
+  });
+  var out = Object.keys(rows).sort().reverse().map(function (id) {
+    var a = rows[id], plays = a[5];
+    return a.slice(0, 14).concat([plays ? Math.round(a[14] / plays) : 0, plays ? Math.round(a[10] / plays * 1000) / 10 : 0]);
+  });
+  writeReport_(ss, 'R_HeroFilm',
+    ['Ngày', 'Layout', 'Thấy phim', 'Hiện đếm 3 giây', 'Lướt đi khi đang đếm', 'Phim chạy', 'Bấm Xem ngay', 'Xem 25%', 'Xem 50%', 'Xem 75%', 'Xem hết',
+      'Có bật tiếng', 'Bấm Zalo cuối phim', 'Lỗi phát', 'TB giây xem / lượt chạy', 'Xem hết / lượt chạy (%)'], out);
+}
 
 /** Lead events sent by the website's tools (besides form_submit ok). */
 var LEAD_EVENTS = { check_lead: 1, twin_lead: 1, compass_lead: 1 };
@@ -471,6 +522,8 @@ function writeDictionary_(ss) {
     ['Lead (công cụ)', 'check_lead (form / zalo), twin_lead, compass_lead', 'Khách để lại lead ở landing Kiểm tra 60s, Bản sao cơ sở (trang dự án), La bàn đọc (Kiến thức)', 'Component', 'Events, R_Leads'],
     ['Phễu Kiểm tra 60s', 'check_view, check_answer, check_complete, check_case, check_cta', 'Xem landing → trả lời câu đầu → làm xong 5 câu → xem ca thật / bấm gọi, đặt lịch', 'Component', 'Events, R_Funnel'],
     ['Phễu từ bài viết', 'prompt_answer, prompt_cta', 'Radar cuối bài Kiến thức: khách chọn 1 mức → sang landing đã điền sẵn câu đó', 'Component', 'Events, R_Funnel'],
+    ['Phim hero', 'hero_film_view, countdown, skip, play, progress 25/50/75/100, pause, sound, watch, cta, error', 'Khách thấy phim đầu trang chủ → hiện đếm 3 giây → lướt đi hay xem → xem tới đâu, có bật tiếng, bấm Zalo cuối phim', 'Component HeroFilm', 'Events, R_HeroFilm'],
+    ['Báo cáo', 'R_HeroFilm', 'Phễu phim hero theo ngày và loại màn hình (đếm theo lượt xem trang)', 'Apps Script', 'R_HeroFilm'],
     ['Báo cáo', 'R_Funnel', 'Phễu theo nguồn (Organic / Quảng cáo / Mạng xã hội / Giới thiệu / Trực tiếp): số phiên mỗi bước, % chuyển đổi, số phiên cần cho 1 lead', 'Apps Script', 'R_Funnel'],
     ['Báo cáo', 'R_Leads', 'Danh sách từng lead: thời gian, nguồn, loại, điểm, chỗ yếu, bài viết dẫn tới, trang vào đầu tiên', 'Apps Script', 'R_Leads'],
     ['Báo cáo', 'R_Visitors / R_Pages / R_Sensors / HM …', 'Tổng hợp tự động mỗi giờ (hoặc menu 📊 Tracking)', 'Apps Script', '—'],

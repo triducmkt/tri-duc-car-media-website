@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { TrackerEngine } from "@/lib/tracking/engine";
+import { TRACK_READY_EVENT } from "@/lib/tracking/grid";
 import { HeatmapOverlay } from "./HeatmapOverlay";
 
 type Consent = "granted" | "denied" | null;
@@ -70,6 +71,7 @@ export function Tracker() {
     const engine = new TrackerEngine();
     engineRef.current = engine;
     engine.start(location.pathname);
+    window.dispatchEvent(new Event(TRACK_READY_EVENT));
     return () => {
       engine.destroy();
       engineRef.current = null;

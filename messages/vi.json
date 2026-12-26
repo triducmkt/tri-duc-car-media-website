@@ -397,6 +397,18 @@
     "errTitle": "Chưa gửi được",
     "errBody": "Anh/chị gọi giúp 076.991.8685 hoặc thử lại sau ít phút."
   },
+  "heroFilm": {
+    "label": "Phim 30 giây: 30 ngày vắng chủ",
+    "soon": "Phim 30 giây sắp phát",
+    "playNow": "Xem ngay, có tiếng",
+    "play": "Xem phim 30 giây",
+    "soundOn": "Bật tiếng",
+    "soundOff": "Tắt tiếng",
+    "pause": "Tạm dừng",
+    "resume": "Xem tiếp",
+    "replay": "Xem lại",
+    "zalo": "Chat Zalo với Đức"
+  },
   "reel": {
     "eyebrow": "Một buổi làm việc với Trí Đức",
     "heading": "Không gửi báo giá từ xa. Chúng tôi đến tận tiệm của anh chị.",
