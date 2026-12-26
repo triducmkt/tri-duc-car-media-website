@@ -4,6 +4,7 @@ Dòng mới nhất ở trên. Cột "Thành quy tắc" trỏ về mã trong DNA.
 
 | Ngày | Yêu cầu | Thành quy tắc |
 |---|---|---|
+| 26/12/2026 | Phim full màn hình tràn viền đầu trang chủ, theo độ phân giải: tới Full HD thì căn đầy 16:9, 2K/4K giữ Full HD bo góc có bóng, điện thoại 9:16; lướt xuống là headline trái và cụm ảnh phải | U12 |
 | 26/12/2026 | Gắn phim lên hero, 8,5 MB là nhẹ; khách dừng ở màn hero thì đếm 3 giây rồi phát, không cần xem thì lướt đi; kiểm sensor; QC độc lập sau deploy | U10, U11 |
 | 26/12/2026 | Không cần chữ "hơn", ghi và đọc "60%" (thay dòng "hơn 60%" bên dưới) | DNA mục 1 |
 | 26/12/2026 | Duyệt clip toàn cảnh văn phòng Pexels 7643841 cho cảnh 1 | sổ clip |

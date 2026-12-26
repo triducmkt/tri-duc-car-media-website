@@ -13,8 +13,14 @@ import { trackEvent, TRACK_READY_EVENT } from "@/lib/tracking/grid";
  * cancels it. Autoplay is always muted (browsers block sound without a tap);
  * "Xem ngay" and "Bật tiếng" play it from the start with the voice.
  *
- * Phones get the 9:16 cut, wider screens the 16:9 cut. The file is requested
- * only when the countdown starts. Reduced motion / data saver: button only.
+ * Opening screen of the home page, edge to edge (anh Đức, 26/12/2026): 16:9 on
+ * landscape screens, 9:16 on portrait ones, never cropped. Above Full HD the
+ * film stays 1920×1080 with rounded corners and a shadow, so it is never
+ * enlarged and blurred. Sizes: .film-stage / .film-frame in app/globals.css.
+ * While it plays edge to edge the site header slides away (scrolling, the
+ * mouse or the keyboard brings it back).
+ *
+ * The file is requested only when the countdown starts. Reduced motion / data saver: button only.
  *
  * Tracking: every step sends a hero_film_* event (hq/05-TRACKING-SYSTEM.md).
  */
@@ -31,8 +37,7 @@ const RING = 2 * Math.PI * 34;
 type Cut = "ngang" | "doc";
 type Phase = "idle" | "counting" | "playing" | "paused" | "ended";
 
-/** 16:9 from 640px up, 9:16 on phones. */
-const pickCut = (): Cut => (window.matchMedia("(min-width: 640px)").matches ? "ngang" : "doc");
+const pickCut = (): Cut => (window.matchMedia("(orientation: portrait)").matches ? "doc" : "ngang");
 
 export function HeroFilm() {
   const t = useTranslations("heroFilm");
@@ -210,6 +215,35 @@ export function HeroFilm() {
     };
   }, [load, play, send, setPhase]);
 
+  // Edge to edge the header would cover the film: hide it while the film plays.
+  // Phones keep it hidden until the visitor scrolls, because the end card starts at the very top.
+  useEffect(() => {
+    const box = boxRef.current;
+    if (!box) return;
+    const immersive = cut === "doc" ? started : phase === "playing";
+    let timer = 0;
+    const sync = (reveal: boolean) => {
+      const top = box.getBoundingClientRect().top; // framed (large) screens start below the header
+      document.documentElement.toggleAttribute("data-film-on", immersive && !reveal && top <= 0 && top > -40);
+    };
+    const onScroll = () => sync(false);
+    const onMouse = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      sync(true);
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => sync(false), 2500);
+    };
+    sync(false);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("pointermove", onMouse);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("pointermove", onMouse);
+      document.documentElement.removeAttribute("data-film-on");
+    };
+  }, [cut, phase, started]);
+
   function onTime() {
     const v = videoRef.current;
     if (!v) return;
@@ -258,20 +292,16 @@ export function HeroFilm() {
   }
 
   const cover = !started;
-  // Class for the 9:16 cut, the 16:9 cut, or (nothing loaded yet) both by screen width.
-  const byCut = (doc: string, wide: string, both: string) => (cut === "doc" ? doc : cut === "ngang" ? wide : both);
+  // Class for the 9:16 cut, the 16:9 cut; nothing loaded yet = by orientation.
+  const doc = cut === "doc";
   const watch = "btn-gradient inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-full bg-brand-500 px-6 text-base font-bold text-white";
+  // The 16:9 cut runs under the header on screens up to Full HD: keep its controls below that bar.
+  const corner = `absolute z-10 ${doc ? "right-3 top-3" : "right-4 top-20 lg:right-6 min-[1921px]:top-6"}`;
   const chip = "inline-flex min-h-11 items-center gap-2 rounded-full bg-ink/70 px-4 text-sm font-semibold text-white backdrop-blur transition hover:bg-ink/85";
 
   return (
-    <div
-      ref={boxRef}
-      id="phim-hero"
-      role="region"
-      aria-label={t("label")}
-      className={`card-premium is-static relative mx-auto w-full rounded-3xl p-1.5 text-left sm:p-2 ${byCut("max-w-[22rem]", "", "max-w-[22rem] sm:max-w-none")}`}
-    >
-      <div className={`relative overflow-hidden rounded-[1.25rem] ${byCut("aspect-[9/16]", "aspect-video", "aspect-[9/16] sm:aspect-video")}`}>
+    <section aria-label={t("label")} className="film-stage hero-mesh">
+      <div ref={boxRef} id="phim-hero" data-cut={cut ?? undefined} className="film-frame">
         <video
           ref={videoRef}
           className="absolute inset-0 h-full w-full object-cover"
@@ -290,8 +320,8 @@ export function HeroFilm() {
         />
         {/* First frame of the film; the video sits under it until it really plays. */}
         <picture className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${cover ? "opacity-100" : "opacity-0"}`}>
-          <source media="(min-width: 640px)" srcSet="/video/hero-film-ngang-v1.webp" />
-          <img src="/video/hero-film-doc-v1.webp" alt="" className="h-full w-full object-cover" />
+          <source media="(orientation: landscape)" srcSet="/video/hero-film-ngang-v2.webp" />
+          <img src="/video/hero-film-doc-v2.webp" alt="" fetchPriority="high" className="h-full w-full object-cover" />
         </picture>
 
         {(phase === "playing" || phase === "paused") && (
@@ -304,10 +334,11 @@ export function HeroFilm() {
           </button>
         )}
 
-        {phase === "counting" && (
-          <div className="absolute inset-0 grid place-items-center bg-ink/50 text-white backdrop-blur-md">
-            <div className="flex flex-col items-center gap-3" aria-live="polite">
-              <div className="relative grid h-24 w-24 place-items-center rounded-full bg-ink/55 backdrop-blur">
+        {/* In the empty area next to the question on the poster (.film-cue), so nothing is covered. */}
+        {(phase === "counting" || (phase === "idle" && !started)) && (
+          <div className="film-cue" aria-live="polite">
+            {phase === "counting" && (
+              <div className="relative grid h-[4.75rem] w-[4.75rem] shrink-0 place-items-center rounded-full bg-ink/60 backdrop-blur lg:h-24 lg:w-24">
                 <svg viewBox="0 0 80 80" className="absolute inset-0 -rotate-90" aria-hidden>
                   <circle cx="40" cy="40" r="34" fill="none" stroke="currentColor" strokeWidth="4" opacity=".25" />
                   <circle
@@ -324,22 +355,18 @@ export function HeroFilm() {
                     ref={ringRef}
                   />
                 </svg>
-                <span key={count} className="film-count font-display text-4xl font-bold tabular-nums" aria-hidden>
+                <span key={count} className="film-count font-display text-3xl font-bold tabular-nums lg:text-4xl" aria-hidden>
                   {count}
                 </span>
               </div>
-              <span className="rounded-full bg-ink/70 px-4 py-1.5 text-base font-semibold backdrop-blur">{t("soon")}</span>
-              <button type="button" onClick={() => void play("now", true)} className={`${watch} mt-1`}>
-                <Play className="h-4 w-4" fill="currentColor" aria-hidden /> {t("playNow")}
+            )}
+            <div className="flex flex-col items-start gap-1.5">
+              {phase === "counting" && <span className="text-base font-semibold [text-shadow:0_1px_8px_rgba(11,18,32,.75)]">{t("soon")}</span>}
+              <button type="button" onClick={() => void play("now", true)} className={watch}>
+                <Play className="h-4 w-4" fill="currentColor" aria-hidden /> {phase === "counting" ? t("playNow") : t("play")}
               </button>
             </div>
           </div>
-        )}
-
-        {phase === "idle" && !started && (
-          <button type="button" onClick={() => void play("now", true)} className={`${watch} absolute bottom-4 left-1/2 -translate-x-1/2 sm:bottom-5`}>
-            <Play className="h-4 w-4" fill="currentColor" aria-hidden /> {t("play")}
-          </button>
         )}
 
         {/* The film ends on a drawn Zalo card: this makes its button real. */}
@@ -350,12 +377,12 @@ export function HeroFilm() {
             rel="noopener noreferrer"
             aria-label={t("zalo")}
             onClick={() => send("cta", { channel: "zalo" })}
-            className={`absolute rounded-full ${byCut("left-[8%] top-[82.5%] h-[9.5%] w-[84%]", "left-[39.5%] top-[73%] h-[10.5%] w-[23%]", "hidden")}`}
+            className={`absolute rounded-full ${doc ? "left-[8%] top-[82.5%] h-[9.5%] w-[84%]" : "left-[39.5%] top-[73%] h-[10.5%] w-[23%]"}`}
           />
         )}
 
         {started && !outro && (phase === "playing" || phase === "paused") && (
-          <div className="absolute right-3 top-3 flex gap-2 sm:right-4 sm:top-4">
+          <div className={`${corner} flex gap-2`}>
             {phase === "playing" && (
               <button type="button" onClick={toggle} aria-label={t("pause")} className={`${chip} w-11 justify-center px-0`}>
                 <Pause className="h-4 w-4" fill="currentColor" aria-hidden />
@@ -367,17 +394,12 @@ export function HeroFilm() {
             </button>
           </div>
         )}
+        {phase === "ended" && (
+          <button type="button" onClick={() => void play("replay", true)} className={`${chip} ${corner}`}>
+            <RotateCcw className="h-4 w-4" aria-hidden /> {t("replay")}
+          </button>
+        )}
       </div>
-      {/* Straddles the top edge: clear of the Zalo card and of the bars at the bottom of a phone. */}
-      {phase === "ended" && (
-        <button
-          type="button"
-          onClick={() => void play("replay", true)}
-          className="card-premium absolute -top-6 left-1/2 inline-flex min-h-11 -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full px-5 text-base font-semibold text-ink"
-        >
-          <RotateCcw className="h-4 w-4" aria-hidden /> {t("replay")}
-        </button>
-      )}
-    </div>
+    </section>
   );
 }

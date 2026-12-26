@@ -115,7 +115,7 @@ export function Tracker() {
       role="dialog"
       aria-live="polite"
       aria-label={t("title")}
-      className="fixed inset-x-3 bottom-[4.25rem] z-[60] mx-auto max-w-xl rounded-2xl bg-ink text-white shadow-[0_20px_60px_-20px_rgba(0,0,0,0.6)] ring-1 ring-white/10 sm:left-5 sm:right-auto lg:bottom-5"
+      className="fixed inset-x-3 bottom-[4.25rem] z-[60] mx-auto max-w-xl rounded-2xl bg-ink text-white shadow-[0_20px_60px_-20px_rgba(0,0,0,0.6)] ring-1 ring-white/10 sm:left-5 sm:right-auto lg:bottom-5 lg:left-auto lg:right-5 lg:max-w-lg"
     >
       {/* Collapsed: one short line + the two choices (~70px tall), so it never hides the hero buttons or film. */}
       <div className={expanded ? "hidden" : "flex items-center gap-2.5 px-3.5 py-2.5 sm:gap-4 sm:px-5"}>

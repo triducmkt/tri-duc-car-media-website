@@ -35,7 +35,7 @@ export function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+      className={`site-header fixed inset-x-0 top-0 z-50 ${
         transparent
           ? "border-b border-transparent bg-transparent"
           : "header-glass border-b border-black/5" /* F9: frosted glass (app/globals.css) */

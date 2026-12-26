@@ -477,7 +477,74 @@ body {
   to { opacity: 1; transform: none; }
 }
 
-/* Hero film (components/home/HeroFilm.tsx): 3-second countdown ring. */
+/* Hero film (components/home/HeroFilm.tsx): opening screen of the home page.
+   Full width in its own ratio, never cropped. The data-cut of a loaded film
+   wins over the orientation, so turning a phone does not cut the picture. */
+.film-stage {
+  position: relative;
+}
+.film-frame {
+  position: relative;
+  width: 100%;
+  margin-inline: auto;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background-color: var(--color-ink);
+}
+.film-frame[data-cut="doc"] {
+  aspect-ratio: 9 / 16;
+  max-width: calc(100svh * 9 / 16);
+}
+.film-cue {
+  position: absolute;
+  left: 5.7%;
+  bottom: 45%;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  color: var(--color-paper);
+}
+@media (orientation: portrait) {
+  .film-frame:not([data-cut="ngang"]) {
+    aspect-ratio: 9 / 16;
+    max-width: none;
+  }
+  .film-frame:not([data-cut="ngang"]) .film-cue {
+    left: 0;
+    right: 0;
+    top: 26%;
+    bottom: auto;
+    justify-content: center;
+  }
+}
+/* Framed: landscape above Full HD (1920×1080 at most, so it stays sharp) and upright tablets. */
+@media (min-width: 1921px), (orientation: portrait) and (min-width: 640px) {
+  .film-stage {
+    padding: 6rem 1.25rem 3rem;
+  }
+  .film-stage .film-frame {
+    max-width: 1920px;
+    border-radius: 1.5rem;
+    box-shadow:
+      0 0 0 1px rgba(11, 18, 32, 0.06),
+      0 24px 60px -16px rgba(11, 18, 32, 0.35),
+      0 60px 120px -40px rgba(1, 92, 224, 0.3);
+  }
+}
+@media (orientation: portrait) and (min-width: 640px) {
+  .film-stage .film-frame:not([data-cut="ngang"]) {
+    max-width: min(1080px, calc((100svh - 9rem) * 9 / 16));
+  }
+}
+/* The header steps aside while the film plays edge to edge. */
+.site-header {
+  transition: transform 350ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+html[data-film-on] .site-header:not(:has(:focus-visible, [aria-expanded="true"])) {
+  transform: translateY(-110%);
+}
+
+/* 3-second countdown ring. */
 .film-ring {
   transition: stroke-dashoffset 120ms linear;
 }

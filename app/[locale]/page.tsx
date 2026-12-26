@@ -1,4 +1,5 @@
 import { setRequestLocale } from "next-intl/server";
+import { HeroFilm } from "@/components/home/HeroFilm";
 import { LightHero } from "@/components/home/LightHero";
 import { ChapterDial } from "@/components/home/ChapterDial";
 import { HouseCallMap } from "@/components/home/HouseCallMap";
@@ -32,6 +33,7 @@ export default async function HomePage({
 
   return (
     <>
+      <HeroFilm />
       <LightHero />
       <SectionSeam to="dark" />
       <HouseCallMap />
